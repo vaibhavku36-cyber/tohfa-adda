@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalog — Tohfa Adda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <div class="top-strip">
+    <div class="top-strip-track">
+      <span>Free delivery on all orders above ₹599</span><span class="sep">/</span>
+      <span>1,000+ Handcrafted Orders Delivered</span><span class="sep">/</span>
+      <span>Click any product to open full details &amp; customise</span><span class="sep">/</span>
+      <span>Free delivery on all orders above ₹599</span><span class="sep">/</span>
+      <span>1,000+ Handcrafted Orders Delivered</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./index.html" class="brand-mark">
+        <span class="brand-crest">
+          <svg width="24" height="24" viewBox="0 0 64 44" fill="none"><path d="M32 22C25 10 10 8 8 20C6 32 22 36 32 22C42 8 58 10 56 20C54 32 39 36 32 22Z" stroke="#3c040b" stroke-width="3.6" stroke-linecap="round"/><path d="M20 26C24 34 32 38 32 38C32 38 40 34 44 26" stroke="#c98a2c" stroke-width="2.6" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-wording"><strong>Tohfa Adda</strong><small>Your One-Stop Gifting Point</small></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="./index.html">Home</a>
+        <a href="./catalog.html?view=bestsellers">Bestsellers</a>
+        <a href="./catalog.html?cat=candles">Candles</a>
+        <a href="./catalog.html?cat=hampers">Hampers</a>
+        <a href="./catalog.html?cat=magazines">Magazines</a>
+        <a href="./catalog.html?cat=crochet">Crochet</a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="tool-btn" id="openPincodeBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="pincodeLabel">Location</span>
+        </button>
+        <button class="tool-btn bag-btn" id="openCartBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Bag</span><span class="bag-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-section" style="margin-top: 42px;">
+    <div class="breadcrumb">
+      <a href="./index.html">Home</a> <span>/</span> <span id="crumbCurrent">All Products</span>
+    </div>
+
+    <div class="shop-toolbar" style="margin-top: 16px;">
+      <div>
+        <span class="section-kicker" id="catalogKicker">Tohfa Adda Collection</span>
+        <h1 class="section-heading" id="catalogTitle">All Products</h1>
+      </div>
+
+      <div class="shop-controls">
+        <div class="search-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="searchInput" type="search" placeholder="Search gifts..." aria-label="Search products" />
+        </div>
+        <select id="sortSelect" class="cat-pill" aria-label="Sort products" style="padding: 0 14px;">
+          <option value="featured">Sort: Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="cat-pills" style="margin-bottom: 28px;" id="filterTabs">
+      <button class="cat-pill" data-cat="all" type="button">All Products</button>
+      <button class="cat-pill" data-cat="bestsellers" type="button">Bestsellers</button>
+      <button class="cat-pill" data-cat="candles" type="button">Scented Candles</button>
+      <button class="cat-pill" data-cat="hampers" type="button">Gift Hampers</button>
+      <button class="cat-pill" data-cat="magazines" type="button">Magazines &amp; Cards</button>
+      <button class="cat-pill" data-cat="crochet" type="button">Crochet</button>
+    </div>
+
+    <div class="catalog-grid" id="catalogGrid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-about">
+        <h3>Tohfa Adda</h3>
+        <p>Varanasi, Uttar Pradesh — 221005 &middot; <a href="tel:+919214090729">+91 9214090729</a></p>
+      </div>
+      <div class="footer-links">
+        <div><h4>Pages</h4><a href="./index.html">Home</a><a href="./catalog.html">All Products</a><a href="./catalog.html?view=bestsellers">Bestsellers</a></div>
+        <div><h4>Policies</h4><a href="./policies.html">Store Policies</a><a href="./policies.html#returns">Return Policy</a><a href="./policies.html#privacy">Privacy Policy</a><a href="./admin.html">Studio Admin</a></div>
+      </div>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">TOHFA ADDA</div>
+  </footer>
+
+  <div class="overlay-backdrop" id="overlayBackdrop"></div>
+  <aside class="bag-drawer" id="bagDrawer">
+    <div class="drawer-head"><h3>Your Gift Bag</h3><button class="close-btn" id="closeBagBtn" type="button">&times;</button></div>
+    <div class="ship-meter" id="shipMeter">Add ₹599 more for free pan-India delivery</div>
+    <div class="bag-items" id="bagItems"></div>
+    <div class="bag-foot">
+      <div class="bag-total"><span>Total</span><strong id="bagTotal">₹0</strong></div>
+      <a class="btn-solid-pop" href="./checkout.html" style="width:100%; justify-content:center; margin-bottom:8px;">Proceed to Checkout &rarr;</a>
+      <button class="btn-outline-ink" id="checkoutWaBtn" style="width:100%; justify-content:center;" type="button">Quick Order via WhatsApp</button>
+    </div>
+  </aside>
+
+  <div class="center-modal" id="pincodeModal">
+    <div class="drawer-head"><h3>Check Delivery PIN</h3><button class="close-btn" id="closePinBtn" type="button">&times;</button></div>
+    <p class="modal-desc">Dispatched from Varanasi (221005). Enter your 6-digit PIN code.</p>
+    <div class="pin-row"><input id="pinInput" type="text" maxlength="6" placeholder="e.g. 221005" /><button class="btn-solid-pop" id="pinSubmitBtn" type="button">Check</button></div>
+    <div id="pinFeedback" class="pin-feedback"></div>
+  </div>
+
+  <script type="module">
+    import { PRODUCTS, initSharedChrome, buildProductCardHTML, attachReactiveTilt, loadStoreData } from './store-data.js';
+
+    const { addToBag } = initSharedChrome();
+    const params = new URLSearchParams(window.location.search);
+    let activeFilter = params.get('view') === 'bestsellers' ? 'bestsellers' : (params.get('cat') || 'all');
+    let searchTerm = '';
+    let sortMode = 'featured';
+
+    const titles = {
+      all: 'All Products',
+      bestsellers: 'Bestsellers',
+      candles: 'Scented Candles',
+      hampers: 'Gift Hampers',
+      magazines: 'Personalised Magazines & Cards',
+      crochet: 'Crochet Bouquets'
+    };
+
+    const grid = document.getElementById('catalogGrid');
+
+    function render() {
+      const q = searchTerm.trim().toLowerCase();
+      let list = PRODUCTS.filter((p) => {
+        const matchCat =
+          activeFilter === 'all' ||
+          (activeFilter === 'bestsellers' ? p.bestseller : p.category === activeFilter);
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (sortMode === 'low') list = [...list].sort((a, b) => a.price - b.price);
+      if (sortMode === 'high') list = [...list].sort((a, b) => b.price - a.price);
+
+      const label = titles[activeFilter] || 'All Products';
+      document.getElementById('catalogTitle').textContent = `${label} (${list.length})`;
+      document.getElementById('crumbCurrent').textContent = label;
+      document.title = `${label} — Tohfa Adda`;
+
+      document.querySelectorAll('#filterTabs .cat-pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.cat === activeFilter);
+      });
+
+      let cardsHtml = list.map((p, i) => buildProductCardHTML(p, i)).join('');
+      if (list.length >= 6 && activeFilter === 'all' && !q) {
+        const listArr = list.map((p, i) => buildProductCardHTML(p, i));
+        const editorialTile = `
+          <a class="editorial-break-tile" href="./product.html?id=spidey-large">
+            <img src="./assets/originals/spidey-story.jpg" alt="Spidey Special Hamper" />
+            <span class="mosaic-tag">Collector Spotlight</span>
+            <h3>The Spidey Special Box</h3>
+            <span class="explore-pill">Shop the Look &rarr;</span>
+          </a>
+        `;
+        listArr.splice(3, 0, editorialTile);
+        cardsHtml = listArr.join('');
+      }
+      grid.innerHTML = list.length
+        ? cardsHtml
+        : `<p style="grid-column:1/-1; color:var(--muted);">No products matched your filter.</p>`;
+
+      grid.querySelectorAll('.sku-card').forEach((c) => attachReactiveTilt(c, 9));
+      grid.querySelectorAll('[data-quick-add]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const prod = PRODUCTS.find((x) => x.id === btn.dataset.quickAdd);
+          if (prod) addToBag(prod);
+        });
+      });
+    }
+
+    document.querySelectorAll('#filterTabs .cat-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.cat;
+        const nextUrl = activeFilter === 'bestsellers' ? '?view=bestsellers' : `?cat=${activeFilter}`;
+        window.history.replaceState(null, '', nextUrl);
+        render();
+    loadStoreData().then(render);
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchTerm = e.target.value;
+      render();
+    loadStoreData().then(render);
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      sortMode = e.target.value;
+      render();
+    loadStoreData().then(render);
+    });
+
+    render();
+    loadStoreData().then(render);
+  </script>
+</body>
+</html>

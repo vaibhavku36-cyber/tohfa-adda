@@ -1,0 +1,1 @@
+# Standard library only (http.server + sqlite3 + hashlib) - no third-party pip packages required.

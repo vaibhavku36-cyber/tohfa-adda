@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tohfa Adda — Artisanal Candles, Custom Magazines &amp; Festive Hampers</title>
+  <meta name="description" content="Handcrafted in Varanasi. Shop Ladoo &amp; Lucia scented candles, Spidey Special hampers, personalised keepsake magazines, and crochet bouquets." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- 1. TOP ANNOUNCEMENT MARQUEE -->
+  <div class="top-strip" role="region" aria-label="Store announcements">
+    <div class="top-strip-track">
+      <span>Free delivery on all orders above ₹599</span>
+      <span class="sep">/</span>
+      <span>1,000+ Handcrafted Orders Delivered</span>
+      <span class="sep">/</span>
+      <span>Spider-Man Hamper Is Now Live!</span>
+      <span class="sep">/</span>
+      <span>Handmade in Varanasi &bull; Pan-India Shipping</span>
+      <span class="sep">/</span>
+      <span>Free delivery on all orders above ₹599</span>
+      <span class="sep">/</span>
+      <span>1,000+ Handcrafted Orders Delivered</span>
+      <span class="sep">/</span>
+      <span>Spider-Man Hamper Is Now Live!</span>
+      <span class="sep">/</span>
+      <span>Handmade in Varanasi &bull; Pan-India Shipping</span>
+    </div>
+  </div>
+
+  <!-- FLOATING GLASSMORPHIC HEADER (Logo Left, Nav Center, Tools Right) -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="./index.html" class="brand-mark" aria-label="Tohfa Adda Home">
+        <span class="brand-crest">
+          <svg width="22" height="22" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M32 22C25 10 10 8 8 20C6 32 22 36 32 22C42 8 58 10 56 20C54 32 39 36 32 22Z" stroke="#3c040b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20 26C24 34 32 38 32 38C32 38 40 34 44 26" stroke="#c98a2c" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-wording">
+          <strong>Tohfa Adda</strong>
+          <small>Your One-Stop Gifting Point</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="./catalog.html">All Products</a>
+        <a href="./catalog.html?view=bestsellers">Bestsellers</a>
+        <a href="./catalog.html?cat=candles">Candles</a>
+        <a href="./catalog.html?cat=hampers">Hampers</a>
+        <a href="./catalog.html?cat=magazines">Magazines</a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="tool-btn" id="openPincodeBtn" type="button" aria-label="Check delivery pincode">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="pincodeLabel">Location</span>
+        </button>
+
+        <button class="tool-btn bag-btn" id="openCartBtn" type="button" aria-label="Open gift bag">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Bag</span>
+          <span class="bag-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SECTION 1: HERO 3-SLIDE CAROUSEL -->
+    <section class="hero-stage" id="heroStage" data-theme="festive">
+      <canvas id="ambient-3d-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow-row">
+            <span class="editorial-tag" id="heroSlideTag">Diwali Special</span>
+            <span class="rating-pill">5.0 ★ Google Rated &middot; 1,000+ Orders</span>
+          </div>
+
+          <h1 class="hero-headline" id="heroHeadline">
+            Diwali <em>Special</em> — lights, ladoos &amp; warmth.
+          </h1>
+
+          <p class="hero-subcopy" id="heroSubcopy">
+            Explore our festive range of saffron Ladoo candles, floral tealights, and thoughtful Diwali hampers crafted for your loved ones.
+          </p>
+
+          <div class="drop-switcher" role="tablist" aria-label="Featured collections">
+            <button class="drop-tab active" data-drop="festive" type="button">Diwali Special</button>
+            <button class="drop-tab" data-drop="spidey" type="button">Spider-Man Hamper</button>
+            <button class="drop-tab" data-drop="lucia" type="button">Lucia Candles</button>
+          </div>
+
+          <div class="hero-actions">
+            <a href="./catalog.html" class="btn-solid-pop magnetic-btn" id="heroPrimaryCta">
+              <span>Explore All Products</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#orbit-gallery" class="btn-outline-ink">Spin 3D Showcase</a>
+          </div>
+        </div>
+
+        <div class="hero-3d-showcase" id="heroParallaxBox">
+          <div class="stamp-badge" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="110" height="110">
+              <circle cx="60" cy="60" r="55" fill="#fbf6ec" stroke="#3c040b" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <path id="stampCirclePath" d="M60,60 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0" fill="none"/>
+              <text fill="#3c040b" font-size="8.2" font-weight="700" letter-spacing="1.6">
+                <textPath href="#stampCirclePath">HANDMADE IN VARANASI &bull; TOHFA ADDA &bull; </textPath>
+              </text>
+              <text x="60" y="65" text-anchor="middle" fill="#c98a2c" font-family="Fraunces, serif" font-weight="700" font-size="16">1000+</text>
+            </svg>
+          </div>
+
+          <div class="hero-frame-main" id="heroFrameMain">
+            <img src="./assets/originals/ladoo-candle.jpg" alt="Diwali Special Ladoo Candles" id="heroMainImg" />
+            <div class="frame-sheen"></div>
+          </div>
+
+          <div class="hero-frame-float" id="heroFrameFloat">
+            <img src="./assets/originals/dreamy-daisy.jpg" alt="Dreamy Daisy Candle" id="heroFloatImg" />
+          </div>
+
+          <a class="hero-product-chip" id="heroQuickChip" href="./product.html?id=ladoo-candle">
+            <div class="chip-meta">
+              <span class="chip-kicker" id="chipKicker">BESTSELLER</span>
+              <strong id="chipTitle">Ladoo Candle</strong>
+            </div>
+            <span class="chip-price" id="chipPrice">₹119</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PERFECT GIFTING + 2-UP SHOWCASE -->
+    <section class="page-section reveal" id="perfect-gifting">
+      <div class="perfect-intro">
+        <span class="section-kicker">Your One-Stop Gifting Point</span>
+        <h2 class="section-heading">Perfect Gifting</h2>
+        <p class="perfect-lead">
+          With our exclusive range of gifts, hampers, and scented candles collection—handcrafted in Varanasi to make every unboxing unforgettable.
+        </p>
+        <a href="./catalog.html" class="btn-solid-pop magnetic-btn">Find the Perfect Gift</a>
+      </div>
+
+      <div class="two-up-grid">
+        <a class="showcase-2up tilt-3d" id="twoUpLeftLink" href="./catalog.html?cat=candles" style="text-decoration:none;">
+          <img id="twoUpLeftImg" src="./assets/originals/bloom-veil.jpg" alt="Lucia Candles by Tohfa Adda" />
+          <div class="showcase-2up-overlay">
+            <span class="mosaic-tag" id="twoUpLeftTag">Hand-Poured Soy Wax</span>
+            <h3 id="twoUpLeftTitle">Lucia Candles</h3>
+            <p id="twoUpLeftDesc">Dessert jars, floral tealights &amp; aromatic blends starting at ₹60.</p>
+            <span class="explore-pill" id="twoUpLeftCta">Explore Candles &rarr;</span>
+          </div>
+        </a>
+
+        <a class="showcase-2up tilt-3d" id="twoUpRightLink" href="./catalog.html?cat=hampers" style="text-decoration:none;">
+          <img id="twoUpRightImg" src="./assets/originals/sunflower-hamper-large.jpg" alt="Thoughtful Gifting Hampers by Tohfa Adda" />
+          <div class="showcase-2up-overlay">
+            <span class="mosaic-tag" id="twoUpRightTag">Curated Gift Boxes</span>
+            <h3 id="twoUpRightTitle">Thoughtful Gifting</h3>
+            <p id="twoUpRightDesc">Ready-to-gift hampers packed with keepsakes, flowers &amp; treats.</p>
+            <span class="explore-pill" id="twoUpRightCta">Explore Hampers &rarr;</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <div class="section-ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>NEW ANNOUNCEMENT — SPIDER-MAN HAMPER IS LIVE NOW!</span>
+        <span>&bull;</span>
+        <span>NEW ANNOUNCEMENT — SPIDER-MAN HAMPER IS LIVE NOW!</span>
+        <span>&bull;</span>
+        <span>NEW ANNOUNCEMENT — SPIDER-MAN HAMPER IS LIVE NOW!</span>
+      </div>
+    </div>
+
+    <!-- SECTION 3: FULL-BLEED SPINNING 3D COLLECTION -->
+    <section class="band-maroon reveal" id="orbit-gallery">
+      <div class="band-inner">
+        <div class="orbit-header">
+          <div>
+            <span class="section-kicker" style="color: var(--gold);">Signature Showcase</span>
+            <h2 class="section-heading" style="color: var(--ivory);">Explore Our Craft in 360&deg;</h2>
+          </div>
+          <p class="orbit-sub">
+            Rotate the showcase or select any creation below to view full details and custom options.
+          </p>
+        </div>
+
+        <div class="orbit-stage-wrap">
+          <canvas id="orbit-3d-canvas" aria-label="Interactive 3D carousel of original Tohfa Adda products"></canvas>
+          <div class="orbit-hud">
+            <div class="orbit-hud-info">
+              <span class="orbit-hud-tag" id="orbitTag">Bestseller &bull; ₹119</span>
+              <strong id="orbitTitle">Ladoo Candle</strong>
+            </div>
+            <a class="btn-solid-pop" id="orbitInspectBtn" href="./product.html?id=ladoo-candle">View Product &rarr;</a>
+          </div>
+        </div>
+
+        <div class="orbit-selector" id="orbitSelector" role="group" aria-label="Select 3D showcase product">
+          <button class="orbit-pill active" data-orbit-idx="0" type="button">Ladoo Candle</button>
+          <button class="orbit-pill" data-orbit-idx="1" type="button">Spidey Hamper</button>
+          <button class="orbit-pill" data-orbit-idx="2" type="button">Dreamy Daisy</button>
+          <button class="orbit-pill" data-orbit-idx="3" type="button">Iced Latte</button>
+          <button class="orbit-pill" data-orbit-idx="4" type="button">Vogue Magazine</button>
+          <button class="orbit-pill" data-orbit-idx="5" type="button">Crochet Bouquet</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: NEW ARRIVALS (QUIET NOOK-STYLE PRODUCT CARDS) -->
+    <section class="page-section reveal" id="new-arrivals">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Featured Bestsellers</span>
+          <h2 class="section-heading">New Arrivals</h2>
+        </div>
+        <a href="./catalog.html?view=bestsellers" class="btn-outline-ink">View All &rarr;</a>
+      </div>
+
+      <div class="arrivals-grid" id="arrivalsGrid"></div>
+    </section>
+
+    <!-- SECTION 5: FULL-BLEED "THE GIFTING GUIDE" (1PX HAIRLINE INTERACTIVE ROWS) -->
+    <section class="band-espresso reveal" id="gifting-guide">
+      <div class="band-inner guide-split-editorial">
+        <div class="guide-left">
+          <span class="section-kicker" style="color: var(--gold);">The Gifting Guide</span>
+          <h2 class="section-heading" style="color: var(--ivory);">Choose their vibe.</h2>
+          <p class="guide-desc">
+            Select an occasion to reveal our recommended gift—crafted in small batches in Varanasi.
+          </p>
+
+          <div class="hairline-rows" id="occasionPills" role="tablist" aria-label="Pick an occasion">
+            <button class="hairline-row active" data-occ="diwali" type="button">
+              <span class="row-num">01</span>
+              <span class="row-title">Diwali &amp; Festive</span>
+              <span class="row-arrow">&rarr;</span>
+            </button>
+            <button class="hairline-row" data-occ="birthday" type="button">
+              <span class="row-num">02</span>
+              <span class="row-title">Birthday Surprise</span>
+              <span class="row-arrow">&rarr;</span>
+            </button>
+            <button class="hairline-row" data-occ="sibling" type="button">
+              <span class="row-num">03</span>
+              <span class="row-title">Raksha Bandhan</span>
+              <span class="row-arrow">&rarr;</span>
+            </button>
+            <button class="hairline-row" data-occ="cozy" type="button">
+              <span class="row-num">04</span>
+              <span class="row-title">Cozy Self-Care</span>
+              <span class="row-arrow">&rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="guide-spotlight tilt-3d-subtle" id="guideCard">
+          <img id="guideImg" src="./assets/originals/ladoo-candle.jpg" alt="Recommended occasion gift" />
+          <div class="guide-card-body">
+            <span class="sku-cat" id="guideKicker">FESTIVE PICK</span>
+            <h3 id="guideTitle">Ladoo Candle Box</h3>
+            <p id="guideText">Silver-leaf saffron motichoor ladoo candles—a crowd-favourite Diwali return gift and puja table centerpiece.</p>
+            <div class="guide-card-foot">
+              <strong id="guidePrice">₹119</strong>
+              <a class="btn-solid-pop" id="guideLinkBtn" href="./product.html?id=ladoo-candle">View Product</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-ticker alt-ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>SPECIAL CUSTOMISED GIFTS SO THAT YOU MAKE THEM FEEL SPECIAL!</span>
+        <span>&bull;</span>
+        <span>SPECIAL CUSTOMISED GIFTS SO THAT YOU MAKE THEM FEEL SPECIAL!</span>
+        <span>&bull;</span>
+        <span>SPECIAL CUSTOMISED GIFTS SO THAT YOU MAKE THEM FEEL SPECIAL!</span>
+      </div>
+    </div>
+
+    <!-- SECTION 6: SPIDEY SPECIAL (CLEAN EDITORIAL SPLIT, NO OUTER BOX) -->
+    <section class="page-section reveal" id="spidey-special">
+      <div class="spidey-editorial">
+        <div class="spidey-visual tilt-3d-subtle">
+          <img id="spideyFeatureImg" src="./assets/originals/spidey-story.jpg" alt="Original Spidey Special Hamper" />
+          <div class="spidey-float-tag">Inside: 7+ Fan Collectibles</div>
+        </div>
+
+        <div class="spidey-copy">
+          <span class="section-kicker">Limited Collector Feature</span>
+          <h2 class="section-heading">Spidey Special</h2>
+          <p class="spidey-lead">
+            Celebrating Spider-Man fandom with a hand-curated hamper built from scratch—combining cozy artisanal craft with playful superhero merch.
+          </p>
+
+          <ul class="spidey-hairline-list">
+            <li>Daily Wishes Spider-Man Birthday Issue</li>
+            <li>Custom Character Desk Calendar &amp; Keychain</li>
+            <li>Hand-Poured Marbled Jar Candle + Crochet Tulip Bouquet</li>
+            <li>Bella Vita Fragrance + KitKat Pops &amp; Custom Note</li>
+          </ul>
+
+          <div class="spidey-cta-row">
+            <a class="btn-solid-pop magnetic-btn" href="./product.html?id=spidey-small">View Small Hamper (₹999)</a>
+            <a class="btn-outline-ink" href="./product.html?id=spidey-large">View Large Hamper (₹1,499)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: FULL-BLEED LOOK BOOK — CUSTOM MAGAZINE -->
+    <section class="band-maroon reveal" id="lookbook">
+      <div class="band-inner lookbook-grid">
+        <div class="mag-preview-stage">
+          <div class="glossy-mag-3d" id="glossyMag3D" data-edition="vogue">
+            <div class="mag-foil-sheen"></div>
+            <div class="mag-top-bar">
+              <span class="mag-edition-label" id="magIssueText">RAKSHA BANDHAN EDITION</span>
+              <span>LOOK BOOK</span>
+            </div>
+
+            <div class="mag-masthead-title" id="magMasthead">VOGUE</div>
+
+            <div class="mag-cover-photo">
+              <img src="./assets/originals/personalized-magazine.jpg" alt="Original Personalized Magazine" id="magPreviewImg" />
+            </div>
+
+            <div class="mag-cover-footer">
+              <strong id="magCustomName">THE BEST SIBLING DUO</strong>
+              <span id="magHeadlineSub">Custom Photos &amp; Letters &bull; Personalised Cover</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mag-builder-controls">
+          <span class="section-kicker" style="color: var(--gold);">Look Book &bull; Custom Magazine</span>
+          <h2 class="section-heading" style="color: var(--ivory);">Personalise your very own glossy magazine.</h2>
+          <p class="mag-builder-desc">
+            Switch between our original Vogue Raksha Bandhan issue, Daily Wishes Spider-Man edition, or Customised Spidey Card, and preview your custom cover line live.
+          </p>
+
+          <div class="builder-field">
+            <span class="field-label">1. Select Print Edition</span>
+            <div class="edition-pills" id="editionPills">
+              <button class="edition-pill active" data-ed="vogue" data-price="449" type="button">Personalised Magazine (₹449)</button>
+              <button class="edition-pill" data-ed="spidey" data-price="599" type="button">Spider-Man Magazine (₹599)</button>
+              <button class="edition-pill" data-ed="card" data-price="149" type="button">Spider-Man Card (₹149)</button>
+            </div>
+          </div>
+
+          <div class="builder-field">
+            <label class="field-label" for="magNameInput">2. Cover Headline / Recipient Name</label>
+            <input id="magNameInput" class="builder-input" type="text" maxlength="28" value="THE BEST SIBLING DUO" placeholder="e.g. HAPPY BIRTHDAY RIYA" />
+          </div>
+
+          <div class="builder-footer">
+            <div>
+              <strong class="builder-price" id="magPriceTag">₹449</strong>
+              <span class="builder-note">Includes digital proof on WhatsApp before printing</span>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn-outline-ink" id="magViewPageBtn" href="./product.html?id=custom-magazine" style="background:transparent; color:var(--ivory); border-color:rgba(251,246,236,0.4);">View Details</a>
+              <button class="btn-solid-pop magnetic-btn" id="addMagToBagBtn" type="button">Add to Bag</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>BEAUTIFUL CUSTOMISED MAGAZINE FOR YOUR SPECIAL ONE!</span>
+        <span>&bull;</span>
+        <span>BEAUTIFUL CUSTOMISED MAGAZINE FOR YOUR SPECIAL ONE!</span>
+        <span>&bull;</span>
+        <span>BEAUTIFUL CUSTOMISED MAGAZINE FOR YOUR SPECIAL ONE!</span>
+      </div>
+    </div>
+
+    <!-- SECTION 8: FULL-BLEED CORPORATE & EVENT BULK GIFTING -->
+    <section class="band-espresso reveal" id="corporate">
+      <div class="band-inner corp-grid-editorial">
+        <div class="corp-left">
+          <span class="section-kicker" style="color: var(--gold);">Gifting Partner &bull; @thevetoconclave</span>
+          <h2 class="section-heading" style="color: var(--ivory);">Corporate, Conclave &amp; Wedding Bulk Orders</h2>
+          <p>
+            From university conclaves to festive corporate hampers and wedding favours, we craft 15 to 500+ custom-labelled candles and gift boxes dispatched straight from Varanasi.
+          </p>
+          <a class="btn-solid-pop" href="https://api.whatsapp.com/send?phone=919214090729&text=Hi%20Tohfa%20Adda!%20I%20would%20like%20a%20corporate/bulk%20gifting%20quote." target="_blank" rel="noopener">
+            Get Bulk Quote on WhatsApp
+          </a>
+        </div>
+
+        <div class="bulk-estimator">
+          <div class="bulk-top">
+            <span>Estimated Order Quantity</span>
+            <strong id="bulkQtyDisplay">50 Units</strong>
+          </div>
+          <input id="bulkRange" type="range" min="15" max="500" step="5" value="50" aria-label="Bulk quantity" />
+          <div class="bulk-results">
+            <div>
+              <small>Tier Savings</small>
+              <strong id="bulkSavingsDisplay">12% OFF</strong>
+            </div>
+            <div>
+              <small>Est. Per Box</small>
+              <strong id="bulkUnitDisplay">₹439</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: 1PX ARCHITECTURAL HAIRLINE TRUST TABLE (Cody Brown Stat Craft) -->
+    <section class="page-section reveal" aria-label="Why shop with Tohfa Adda">
+      <div class="trust-hairline-grid">
+        <div class="trust-cell-clean">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <strong>Secure Payments</strong>
+          <span>UPI, GPay, Cards &amp; NetBanking</span>
+        </div>
+        <div class="trust-cell-clean">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+          <strong>Assured Quality</strong>
+          <span>Hand-poured soy wax &amp; thick gloss print</span>
+        </div>
+        <div class="trust-cell-clean">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <strong>Made in India</strong>
+          <span>Handcrafted with love in Varanasi</span>
+        </div>
+        <div class="trust-cell-clean">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11"/><path d="M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+          <strong>Timely Delivery</strong>
+          <span>Free shipping on orders ₹599+</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-ticker alt-ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>TOHFA ADDA — YOUR ONE-STOP GIFTING POINT!</span>
+        <span>&bull;</span>
+        <span>TOHFA ADDA — YOUR ONE-STOP GIFTING POINT!</span>
+        <span>&bull;</span>
+        <span>TOHFA ADDA — YOUR ONE-STOP GIFTING POINT!</span>
+      </div>
+    </div>
+
+    <!-- SECTION 10: WHO'S FLEXIN' -->
+    <section class="page-section reveal" id="whos-flexin">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">@tohfa.adda &bull; 1,000+ Orders Delivered</span>
+          <h2 class="section-heading">Who's Flexin'</h2>
+        </div>
+        <div class="flexin-controls">
+          <button class="circle-arrow" id="flexPrevBtn" type="button" aria-label="Scroll gallery left">&larr;</button>
+          <button class="circle-arrow" id="flexNextBtn" type="button" aria-label="Scroll gallery right">&rarr;</button>
+          <a class="btn-outline-ink" href="https://www.instagram.com/tohfa.adda?igsh=dGVicjN0eThpZzM4" target="_blank" rel="noopener">See More</a>
+        </div>
+      </div>
+
+      <div class="flexin-rail" id="flexinRail">
+        <a class="flexin-card tilt-3d-subtle" href="./product.html?id=ladoo-candle">
+          <img src="./assets/originals/ladoo-candle.jpg" alt="Laddoo candles from @tohfa.adda" />
+          <span class="tile-caption">Laddoo Candles</span>
+        </a>
+        <a class="flexin-card tilt-3d-subtle" href="./product.html?id=dreamy-daisy">
+          <img src="./assets/originals/dreamy-daisy.jpg" alt="Floral daisy candles" />
+          <span class="tile-caption">Dreamy Daisy</span>
+        </a>
+        <a class="flexin-card tilt-3d-subtle" href="./product.html?id=spidey-large">
+          <img src="./assets/originals/spidey-story.jpg" alt="Spidey Special unboxing" />
+          <span class="tile-caption">Spidey Special</span>
+        </a>
+        <a class="flexin-card tilt-3d-subtle" href="./product.html?id=strawberry-jam">
+          <img src="./assets/originals/strawberry-jam-candle.jpg" alt="Strawberry Jam candle" />
+          <span class="tile-caption">Dessert Jars</span>
+        </a>
+        <a class="flexin-card tilt-3d-subtle" href="./product.html?id=masala-chai">
+          <img src="./assets/originals/masala-chai.jpg" alt="Masala Chai candle" />
+          <span class="tile-caption">Masala Chai</span>
+        </a>
+        <a class="flexin-card tilt-3d-subtle" href="./product.html?id=spidey-crochet">
+          <img src="./assets/originals/spidey-tulip-crochet.jpg" alt="Crochet tulip bouquet" />
+          <span class="tile-caption">Crochet Blooms</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 11: OUR GOOGLE REVIEWS -->
+    <section class="page-section reveal" id="reviews" style="margin-bottom: 96px;">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">5.0 Rating from Verified Buyers</span>
+          <h2 class="section-heading">Our Google Reviews</h2>
+        </div>
+        <div class="google-score-pill">
+          <strong>5.0</strong>
+          <span>★★★★★ Google Verified</span>
+        </div>
+      </div>
+
+      <div class="reviews-row">
+        <article class="google-review">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>"Candle itna accha ki mujhe ab uski aadat ho gaii hai — the fragrance feels so soothing every evening."</p>
+          <div class="reviewer"><strong>Tkg Kumar</strong><span>11 Sept 2026 &bull; Google</span></div>
+        </article>
+        <article class="google-review">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>"Great place for gifts, they provide what they mentioned and everything is high quality and thoughtfully packed."</p>
+          <div class="reviewer"><strong>Gagan Prakash</strong><span>06 Sept 2026 &bull; Google</span></div>
+        </article>
+        <article class="google-review">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>"Good work! Ordered custom candles and gift hampers—super helpful support and on-time delivery."</p>
+          <div class="reviewer"><strong>Gaurav Arts</strong><span>11 Sept 2026 &bull; Google</span></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-about">
+        <h3>Tohfa Adda</h3>
+        <p>Varanasi, Uttar Pradesh — 221005</p>
+        <p>Talk to us: <a href="tel:+919214090729">+91 9214090729</a></p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>Top Categories</h4>
+          <a href="./catalog.html?cat=candles">Scented Candles</a>
+          <a href="./catalog.html?cat=hampers">Gift Hampers</a>
+          <a href="./catalog.html?cat=magazines">Magazines &amp; Cards</a>
+          <a href="./catalog.html?cat=crochet">Crochet Bouquets</a>
+        </div>
+        <div>
+          <h4>Collections</h4>
+          <a href="./catalog.html?view=bestsellers">Bestsellers</a>
+          <a href="./product.html?id=spidey-large">Spidey Special</a>
+          <a href="./catalog.html">All Products (15)</a>
+        </div>
+        <div>
+          <h4>Help &amp; Social</h4>
+          <a href="./policies.html">Store Policies</a>
+          <a href="./policies.html#returns">Return Policy</a>
+          <a href="./policies.html#privacy">Privacy Policy</a>
+          <a href="https://www.instagram.com/tohfa.adda?igsh=dGVicjN0eThpZzM4" target="_blank" rel="noopener">Instagram @tohfa.adda</a>
+          <a href="./admin.html">Studio Admin</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-wordmark" aria-hidden="true">TOHFA ADDA</div>
+
+    <div class="footer-meta">
+      <span>&copy; 2026 Tohfa Adda &bull; Handcrafted in Varanasi</span>
+      <span>We Accept: UPI &bull; GPay &bull; BHIM &bull; VISA &bull; Mastercard &bull; NetBanking</span>
+    </div>
+  </footer>
+
+  <!-- Dismissible Dialed-Style Floating Featured Quick-Buy Widget -->
+  <div class="floating-quick-drop" id="floatingQuickDrop">
+    <img src="./assets/originals/ladoo-candle.jpg" alt="Ladoo Candle" />
+    <div class="fqd-meta">
+      <small>Featured Drop</small>
+      <strong>Ladoo Candle &bull; ₹119</strong>
+    </div>
+    <a class="fqd-buy" href="./product.html?id=ladoo-candle">Buy</a>
+    <button class="fqd-close" id="dismissQuickDrop" type="button" aria-label="Dismiss featured drop">&times;</button>
+  </div>
+
+  <a class="wa-fab" href="https://api.whatsapp.com/send?phone=919214090729&text=Hi%20Tohfa%20Adda!%20I%20would%20like%20to%20order%20a%20custom%20gift." target="_blank" rel="noopener" aria-label="Chat with Tohfa Adda on WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+  </a>
+
+  <div class="overlay-backdrop" id="overlayBackdrop"></div>
+  <aside class="bag-drawer" id="bagDrawer" aria-label="Shopping Bag">
+    <div class="drawer-head">
+      <h3>Your Gift Bag</h3>
+      <button class="close-btn" id="closeBagBtn" type="button" aria-label="Close bag">&times;</button>
+    </div>
+    <div class="ship-meter" id="shipMeter">Add ₹599 more for free pan-India delivery</div>
+    <div class="bag-items" id="bagItems"></div>
+    <div class="bag-foot">
+      <div class="bag-total"><span>Total</span><strong id="bagTotal">₹0</strong></div>
+      <a class="btn-solid-pop" href="./checkout.html" style="width:100%; justify-content:center; margin-bottom:8px;">Proceed to Checkout &rarr;</a>
+      <button class="btn-outline-ink" id="checkoutWaBtn" style="width:100%; justify-content:center;" type="button">Quick Order via WhatsApp</button>
+    </div>
+  </aside>
+
+  <div class="center-modal" id="pincodeModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="drawer-head">
+      <h3 id="pinModalTitle">Check Delivery PIN</h3>
+      <button class="close-btn" id="closePinBtn" type="button" aria-label="Close">&times;</button>
+    </div>
+    <p class="modal-desc">Dispatched from Varanasi (221005). Enter your 6-digit PIN code.</p>
+    <div class="pin-row">
+      <input id="pinInput" type="text" maxlength="6" placeholder="e.g. 221005" />
+      <button class="btn-solid-pop" id="pinSubmitBtn" type="button">Check</button>
+    </div>
+    <div id="pinFeedback" class="pin-feedback"></div>
+  </div>
+
+  <script type="module" src="./scene3d.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

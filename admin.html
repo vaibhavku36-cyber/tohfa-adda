@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Admin — Tohfa Adda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    body.admin-body {
+      background: var(--ivory);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+    .admin-topbar {
+      border-bottom: 1px solid var(--hairline);
+      background: rgba(251, 246, 236, 0.92);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .admin-topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .admin-shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 28px 28px 80px;
+    }
+    .admin-login-wrap {
+      min-height: calc(100vh - 80px);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .admin-login-card {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      padding: 36px 32px;
+      box-shadow: 0 18px 50px rgba(60, 4, 11, 0.06);
+    }
+    .admin-login-card h1 {
+      font-family: var(--serif);
+      font-size: 1.9rem;
+      color: var(--maroon);
+      margin: 6px 0 8px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      margin-bottom: 28px;
+    }
+    .kpi-cell {
+      padding: 20px 22px;
+      border-right: 1px solid var(--hairline);
+    }
+    .kpi-cell:last-child { border-right: none; }
+    .kpi-cell span {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .kpi-cell strong {
+      font-family: var(--serif);
+      font-size: 1.85rem;
+      color: var(--maroon);
+      font-weight: 700;
+    }
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+    .admin-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .admin-tab:hover { color: var(--maroon); background: var(--sand); }
+    .admin-tab.active {
+      background: var(--maroon);
+      color: var(--ivory);
+    }
+    .admin-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .admin-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .admin-input, .admin-select, .admin-textarea {
+      font-family: inherit;
+      font-size: 0.88rem;
+      padding: 9px 13px;
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+    }
+    .admin-input:focus, .admin-select:focus, .admin-textarea:focus {
+      border-color: var(--maroon);
+    }
+    .admin-table-wrap {
+      background: #fff;
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      overflow-x: auto;
+    }
+    table.admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      text-align: left;
+    }
+    table.admin-table th {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--hairline);
+      background: #fdfaf3;
+      white-space: nowrap;
+    }
+    table.admin-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--hairline);
+      vertical-align: top;
+    }
+    table.admin-table tr:last-child td { border-bottom: none; }
+    .prod-thumb {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--hairline);
+      background: var(--sand);
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .status-pill.ok { background: #dcfce7; color: #14532d; }
+    .status-pill.warn { background: #fef3c7; color: #92400e; }
+    .status-pill.muted { background: #f3f4f6; color: #4b5563; }
+    .admin-btn-sm {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .admin-btn-sm:hover { border-color: var(--maroon); color: var(--maroon); }
+    .admin-btn-sm.danger { color: #b91c1c; border-color: rgba(185,28,28,0.25); }
+    .admin-btn-sm.danger:hover { background: #fef2f2; }
+    .admin-btn-primary {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--maroon);
+      color: var(--ivory);
+      cursor: pointer;
+    }
+    .admin-btn-primary:hover { background: #5a0b16; }
+    .admin-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .admin-panel {
+      background: #fff;
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .admin-panel h3 {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      color: var(--maroon);
+      margin-bottom: 16px;
+    }
+    .admin-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(20, 4, 8, 0.52);
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+    .admin-modal.open { display: grid; }
+    .admin-modal-box {
+      width: 100%;
+      max-width: 620px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--ivory);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+    .toast-bar {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 200;
+      background: var(--maroon);
+      color: var(--ivory);
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+      display: none;
+    }
+    .toast-bar.show { display: block; }
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .kpi-cell { border-bottom: 1px solid var(--hairline); }
+      .admin-card-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="admin-body">
+  <header class="admin-topbar">
+    <div class="admin-topbar-inner">
+      <a href="./index.html" class="brand-mark">
+        <span class="brand-crest">
+          <svg width="20" height="20" viewBox="0 0 64 44" fill="none"><path d="M32 22C25 10 10 8 8 20C6 32 22 36 32 22C42 8 58 10 56 20C54 32 39 36 32 22Z" stroke="#3c040b" stroke-width="3.6" stroke-linecap="round"/><path d="M20 26C24 34 32 38 32 38C32 38 40 34 44 26" stroke="#c98a2c" stroke-width="2.6" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-wording">
+          <strong>Tohfa Adda</strong>
+          <small style="display:block; font-size:0.65rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted);">Studio Admin</small>
+        </span>
+      </a>
+
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a href="./index.html" class="admin-btn-sm">View Storefront</a>
+        <button id="adminLogoutBtn" class="admin-btn-sm" type="button" style="display:none;">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGIN VIEW -->
+  <main id="adminLoginView" class="admin-login-wrap">
+    <form class="admin-login-card" id="adminLoginForm">
+      <span style="font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); font-weight:700;">Varanasi Atelier</span>
+      <h1>Studio Sign In</h1>
+      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:22px;">Manage orders, product drops, discount offers, and shipping rules.</p>
+
+      <div class="form-field" style="margin-bottom:14px;">
+        <label for="loginEmail">Admin Email</label>
+        <input id="loginEmail" type="email" required autocomplete="username" placeholder="admin@tohfaadda.in" />
+      </div>
+      <div class="form-field" style="margin-bottom:18px;">
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter password" />
+      </div>
+      <p id="loginError" style="display:none; color:#b91c1c; font-size:0.84rem; margin-bottom:14px; font-weight:600;"></p>
+      <button class="admin-btn-primary" type="submit" style="width:100%; padding:13px;">Sign In to Studio</button>
+    </form>
+  </main>
+
+  <!-- AUTHENTICATED WORKSPACE -->
+  <main id="adminDashboardView" class="admin-shell" style="display:none;">
+    <section class="kpi-grid">
+      <div class="kpi-cell"><span>Total Orders</span><strong id="kpiOrders">0</strong></div>
+      <div class="kpi-cell"><span>Pending Fulfillment</span><strong id="kpiPending">0</strong></div>
+      <div class="kpi-cell"><span>Gross Revenue</span><strong id="kpiRevenue">₹0</strong></div>
+      <div class="kpi-cell"><span>Live Products</span><strong id="kpiProducts">0</strong></div>
+    </section>
+
+    <nav class="admin-tabs" aria-label="Admin sections">
+      <button class="admin-tab active" data-tab="orders" type="button">Orders</button>
+      <button class="admin-tab" data-tab="products" type="button">Products</button>
+      <button class="admin-tab" data-tab="homepage" type="button">Homepage &amp; 360&deg;</button>
+      <button class="admin-tab" data-tab="coupons" type="button">Offers &amp; Coupons</button>
+      <button class="admin-tab" data-tab="settings" type="button">Store Settings</button>
+    </nav>
+
+    <!-- TAB: ORDERS -->
+    <section id="tabOrders">
+      <div class="admin-toolbar">
+        <div class="admin-controls">
+          <input id="orderSearchInput" class="admin-input" type="search" placeholder="Search order #, customer, phone..." style="min-width:250px;" />
+          <select id="orderStatusFilter" class="admin-select">
+            <option value="all">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Packed">Packed</option>
+            <option value="Dispatched">Dispatched</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+        <button id="refreshAdminBtn" class="admin-btn-sm" type="button">Refresh</button>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Customer &amp; Delivery</th>
+              <th>Items &amp; Customisation</th>
+              <th>Total &amp; Payment</th>
+              <th>Fulfillment Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB: PRODUCTS -->
+    <section id="tabProducts" style="display:none;">
+      <div class="admin-toolbar">
+        <div class="admin-controls">
+          <input id="prodSearchInput" class="admin-input" type="search" placeholder="Search SKU or name..." style="min-width:240px;" />
+          <select id="prodCatFilter" class="admin-select">
+            <option value="all">All Categories</option>
+            <option value="candles">Candles</option>
+            <option value="hampers">Hampers</option>
+            <option value="magazines">Magazines &amp; Cards</option>
+            <option value="crochet">Crochet</option>
+          </select>
+        </div>
+        <button id="openAddProductBtn" class="admin-btn-primary" type="button">+ Add Product</button>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Pricing</th>
+              <th>Flags</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="productsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB: HOMEPAGE & 360 -->
+    <section id="tabHomepage" style="display:none;">
+      <div class="admin-toolbar">
+        <div>
+          <strong style="font-family:var(--serif); font-size:1.15rem; color:var(--maroon);">Homepage Visuals &amp; 360&deg; 3D Carousel</strong>
+          <div style="font-size:0.82rem; color:var(--muted);">Swap hero banners, 2-up showcase photos, or any of the 6 rotating 360&deg; 3D cards.</div>
+        </div>
+        <button id="saveHomepageBtn" class="admin-btn-primary" type="button">Save Homepage &amp; 360&deg;</button>
+      </div>
+
+      <div class="admin-card-grid" style="margin-bottom:20px;">
+        <div class="admin-panel">
+          <h3>Hero Banner Slide</h3>
+          <div style="display:grid; gap:12px;">
+            <div class="form-field">
+              <label for="hpSlideKey">Select Hero Slide</label>
+              <select id="hpSlideKey" class="admin-select">
+                <option value="festive">Slide 1 — Diwali Special</option>
+                <option value="spidey">Slide 2 — Spider-Man Hamper</option>
+                <option value="lucia">Slide 3 — Lucia Candles</option>
+              </select>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label for="hpSlideTag">Slide Tag</label>
+                <input id="hpSlideTag" class="admin-input" type="text" />
+              </div>
+              <div class="form-field">
+                <label for="hpSlideProd">Featured Chip Product</label>
+                <select id="hpSlideProd" class="admin-select"></select>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="hpSlideSubcopy">Hero Subtitle</label>
+              <textarea id="hpSlideSubcopy" class="admin-textarea" rows="2"></textarea>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label>Main Hero Photo</label>
+                <div style="display:flex; gap:10px; align-items:center;">
+                  <img id="hpMainPreview" class="prod-thumb" src="./assets/originals/ladoo-candle.jpg" alt="Hero main" />
+                  <div style="flex:1; display:grid; gap:6px;">
+                    <input id="hpMainImg" class="admin-input" type="text" />
+                    <input id="hpMainFile" type="file" accept="image/png,image/jpeg,image/webp" style="font-size:0.75rem;" />
+                  </div>
+                </div>
+              </div>
+              <div class="form-field">
+                <label>Floating Accent Photo</label>
+                <div style="display:flex; gap:10px; align-items:center;">
+                  <img id="hpFloatPreview" class="prod-thumb" src="./assets/originals/dreamy-daisy.jpg" alt="Hero float" />
+                  <div style="flex:1; display:grid; gap:6px;">
+                    <input id="hpFloatImg" class="admin-input" type="text" />
+                    <input id="hpFloatFile" type="file" accept="image/png,image/jpeg,image/webp" style="font-size:0.75rem;" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <h3>2-Up Cards &amp; Editorial Feature</h3>
+          <div style="display:grid; gap:14px;">
+            <div style="padding:12px; border:1px solid var(--hairline); border-radius:10px; display:grid; gap:10px;">
+              <strong style="font-size:0.82rem; color:var(--maroon);">Left Showcase Card</strong>
+              <div class="form-grid-2">
+                <input id="hpTwo0Title" class="admin-input" type="text" placeholder="Title" />
+                <input id="hpTwo0Tag" class="admin-input" type="text" placeholder="Tag" />
+              </div>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <img id="hpTwo0Preview" class="prod-thumb" src="./assets/originals/bloom-veil.jpg" alt="Left card" />
+                <input id="hpTwo0Img" class="admin-input" type="text" style="flex:1;" />
+                <input id="hpTwo0File" type="file" accept="image/png,image/jpeg,image/webp" style="font-size:0.74rem; max-width:170px;" />
+              </div>
+            </div>
+
+            <div style="padding:12px; border:1px solid var(--hairline); border-radius:10px; display:grid; gap:10px;">
+              <strong style="font-size:0.82rem; color:var(--maroon);">Right Showcase Card</strong>
+              <div class="form-grid-2">
+                <input id="hpTwo1Title" class="admin-input" type="text" placeholder="Title" />
+                <input id="hpTwo1Tag" class="admin-input" type="text" placeholder="Tag" />
+              </div>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <img id="hpTwo1Preview" class="prod-thumb" src="./assets/originals/sunflower-hamper-large.jpg" alt="Right card" />
+                <input id="hpTwo1Img" class="admin-input" type="text" style="flex:1;" />
+                <input id="hpTwo1File" type="file" accept="image/png,image/jpeg,image/webp" style="font-size:0.74rem; max-width:170px;" />
+              </div>
+            </div>
+
+            <div style="padding:12px; border:1px solid var(--hairline); border-radius:10px; display:flex; gap:10px; align-items:center;">
+              <img id="hpSpideyPreview" class="prod-thumb" src="./assets/originals/spidey-story.jpg" alt="Spidey Feature" />
+              <div style="flex:1; display:grid; gap:6px;">
+                <label style="font-size:0.78rem; font-weight:700; color:var(--maroon);">Spidey Editorial Photo</label>
+                <input id="hpSpideyImg" class="admin-input" type="text" />
+              </div>
+              <input id="hpSpideyFile" type="file" accept="image/png,image/jpeg,image/webp" style="font-size:0.74rem; max-width:170px;" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+          <div>
+            <h3 style="margin-bottom:4px;">360&deg; Spinning Collection (6 Orbit Cards)</h3>
+            <span style="font-size:0.82rem; color:var(--muted);">Customize the 6 photos, captions, and spin behaviour in the maroon 3D orbit section.</span>
+          </div>
+          <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
+            <label style="display:flex; align-items:center; gap:6px; font-size:0.84rem; font-weight:600; cursor:pointer;">
+              <input id="hpOrbitAutoSpin" type="checkbox" checked /> Auto-Spin 360&deg;
+            </label>
+            <select id="hpOrbitSpeed" class="admin-select">
+              <option value="0.0006">Slow Spin</option>
+              <option value="0.0012" selected>Gentle Default</option>
+              <option value="0.0022">Lively Spin</option>
+            </select>
+          </div>
+        </div>
+        <div id="orbitCardsEditorGrid" class="admin-card-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB: COUPONS -->
+    <section id="tabCoupons" style="display:none;">
+      <div class="admin-card-grid">
+        <div class="admin-panel">
+          <h3>Create Promo Offer</h3>
+          <form id="createCouponForm" style="display:grid; gap:14px;">
+            <div class="form-field">
+              <label for="cpCode">Promo Code *</label>
+              <input id="cpCode" class="admin-input" type="text" required placeholder="DIWALI20" style="text-transform:uppercase;" />
+            </div>
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label for="cpType">Discount Type</label>
+                <select id="cpType" class="admin-select">
+                  <option value="percent">Percentage (%)</option>
+                  <option value="flat">Flat Amount (₹)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="cpValue">Discount Value *</label>
+                <input id="cpValue" class="admin-input" type="number" min="1" required placeholder="15" />
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label for="cpMin">Minimum Subtotal (₹)</label>
+                <input id="cpMin" class="admin-input" type="number" min="0" value="0" />
+              </div>
+              <div class="form-field">
+                <label for="cpLabel">Display Label</label>
+                <input id="cpLabel" class="admin-input" type="text" placeholder="15% OFF Festive Offer" />
+              </div>
+            </div>
+            <button class="admin-btn-primary" type="submit">Publish Offer Code</button>
+          </form>
+        </div>
+
+        <div class="admin-panel">
+          <h3>Active &amp; Saved Coupons</h3>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Rule</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="couponsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: SETTINGS -->
+    <section id="tabSettings" style="display:none;">
+      <div class="admin-card-grid">
+        <div class="admin-panel">
+          <h3>Shipping &amp; Announcement Bar</h3>
+          <form id="settingsForm" style="display:grid; gap:14px;">
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label for="setFreeShip">Free Shipping Above (₹)</label>
+                <input id="setFreeShip" class="admin-input" type="number" min="0" required />
+              </div>
+              <div class="form-field">
+                <label for="setShipFee">Standard Shipping Fee (₹)</label>
+                <input id="setShipFee" class="admin-input" type="number" min="0" required />
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="setWhatsapp">WhatsApp Dispatch Number (with 91)</label>
+              <input id="setWhatsapp" class="admin-input" type="text" required />
+            </div>
+            <div class="form-field">
+              <label for="setMarquee">Top Marquee Ticker (separate phrases with &bull;)</label>
+              <textarea id="setMarquee" class="admin-textarea" rows="3"></textarea>
+            </div>
+            <button class="admin-btn-primary" type="submit">Save Store Settings</button>
+          </form>
+        </div>
+
+        <div class="admin-panel">
+          <h3>Admin Account Security</h3>
+          <p style="font-size:0.85rem; color:var(--muted); margin-bottom:16px;">Signed in as <strong id="adminEmailDisplay">—</strong>. Update your studio password anytime.</p>
+          <form id="passwordForm" style="display:grid; gap:14px;">
+            <div class="form-field">
+              <label for="pwCurrent">Current Password</label>
+              <input id="pwCurrent" class="admin-input" type="password" required />
+            </div>
+            <div class="form-field">
+              <label for="pwNew">New Password (min 6 characters)</label>
+              <input id="pwNew" class="admin-input" type="password" required minlength="6" />
+            </div>
+            <button class="admin-btn-primary" type="submit">Update Password</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ADD / EDIT PRODUCT MODAL -->
+  <div class="admin-modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="prodModalTitle">
+    <div class="admin-modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+        <h2 id="prodModalTitle" style="font-family:var(--serif); color:var(--maroon); font-size:1.5rem;">Add Product</h2>
+        <button id="closeProductModal" class="close-btn" type="button">&times;</button>
+      </div>
+
+      <form id="productModalForm" style="display:grid; gap:14px;">
+        <input type="hidden" id="pmEditId" value="" />
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="pmName">Product Name *</label>
+            <input id="pmName" class="admin-input" type="text" required placeholder="Kesar Pista Ladoo Candle" />
+          </div>
+          <div class="form-field">
+            <label for="pmCategory">Category *</label>
+            <select id="pmCategory" class="admin-select">
+              <option value="candles">Scented Candles</option>
+              <option value="hampers">Gift Hampers</option>
+              <option value="magazines">Magazines &amp; Cards</option>
+              <option value="crochet">Crochet Bouquets</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="form-field">
+            <label for="pmPrice">Selling Price (₹) *</label>
+            <input id="pmPrice" class="admin-input" type="number" min="1" required />
+          </div>
+          <div class="form-field">
+            <label for="pmMrp">M.R.P. (₹) *</label>
+            <input id="pmMrp" class="admin-input" type="number" min="1" required />
+          </div>
+          <div class="form-field">
+            <label for="pmTag">Badge Tag</label>
+            <input id="pmTag" class="admin-input" type="text" placeholder="Bestseller / Signature" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Product Photo (Upload file or paste path)</label>
+          <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+            <img id="pmImgPreview" class="prod-thumb" src="./assets/originals/ladoo-candle.jpg" alt="Preview" style="width:64px;height:64px;" />
+            <div style="flex:1; min-width:220px; display:grid; gap:8px;">
+              <input id="pmImgUrl" class="admin-input" type="text" required value="./assets/originals/ladoo-candle.jpg" />
+              <input id="pmImgFile" type="file" accept="image/png,image/jpeg,image/webp" style="font-size:0.8rem;" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="pmDesc">Description</label>
+          <textarea id="pmDesc" class="admin-textarea" rows="3" placeholder="Craft story, fragrance notes, or unboxing contents..."></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="pmHighlights">Highlights (one bullet per line)</label>
+          <textarea id="pmHighlights" class="admin-textarea" rows="3" placeholder="Hand-poured soy wax&#10;Packed in ready-to-gift box"></textarea>
+        </div>
+
+        <div style="display:flex; gap:20px; align-items:center;">
+          <label style="display:flex; align-items:center; gap:8px; font-size:0.86rem; font-weight:600; cursor:pointer;">
+            <input id="pmInStock" type="checkbox" checked /> Visible / In Stock
+          </label>
+          <label style="display:flex; align-items:center; gap:8px; font-size:0.86rem; font-weight:600; cursor:pointer;">
+            <input id="pmBestseller" type="checkbox" /> Mark as Bestseller
+          </label>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:6px;">
+          <button id="cancelProductModal" class="admin-btn-sm" type="button">Cancel</button>
+          <button class="admin-btn-primary" type="submit">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="adminToast" class="toast-bar"></div>
+  <script type="module" src="./admin.js"></script>
+</body>
+</html>

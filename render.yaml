@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: tohfa-adda-studio
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: python -u server.py
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: TOHFA_ADMIN_EMAIL
+        value: admin@tohfaadda.in
+      - key: TOHFA_ADMIN_PASSWORD
+        value: Tohfa@2026
+      - key: TOHFA_SESSION_SECRET
+        generateValue: true
+# Note: When launching for real customer orders, switch plan to starter and attach a disk at /var/data
+# with TOHFA_DATA_DIR=/var/data/db and TOHFA_UPLOADS_DIR=/var/data/uploads so SQLite data persists across restarts.

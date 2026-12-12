@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — Tohfa Adda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="checkout-body">
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="checkout-topbar">
+    <div class="checkout-topbar-inner">
+      <a href="./index.html" class="brand-mark">
+        <span class="brand-crest">
+          <svg width="20" height="20" viewBox="0 0 64 44" fill="none"><path d="M32 22C25 10 10 8 8 20C6 32 22 36 32 22C42 8 58 10 56 20C54 32 39 36 32 22Z" stroke="#3c040b" stroke-width="3.6" stroke-linecap="round"/><path d="M20 26C24 34 32 38 32 38C32 38 40 34 44 26" stroke="#c98a2c" stroke-width="2.6" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-wording"><strong>Tohfa Adda</strong></span>
+      </a>
+
+      <nav class="checkout-crumb" aria-label="Checkout steps">
+        <a href="./catalog.html">Catalog</a>
+        <span>/</span>
+        <span class="crumb-on" id="crumbStep">Checkout</span>
+      </nav>
+
+      <a href="./catalog.html" class="tool-btn" style="text-decoration:none;">Back to Shop</a>
+    </div>
+  </header>
+
+  <main class="split-checkout-shell" id="checkoutView">
+    <!-- LEFT 56%: CLEAN IVORY FORM -->
+    <section class="split-checkout-left">
+      <form id="checkoutForm" novalidate>
+        <div class="co-section">
+          <div class="co-sec-head">
+            <span class="co-num">01</span>
+            <h2>Contact &amp; Delivery</h2>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="custName">Full Name *</label>
+              <input id="custName" type="text" required placeholder="Aarav Sharma" />
+            </div>
+            <div class="form-field">
+              <label for="custPhone">Mobile Number *</label>
+              <input id="custPhone" type="tel" maxlength="10" required placeholder="10-digit WhatsApp number" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="custEmail">Email Address (optional)</label>
+            <input id="custEmail" type="email" placeholder="you@example.com" />
+          </div>
+
+          <div class="form-field">
+            <label for="custAddress">Street Address, House / Flat No. *</label>
+            <input id="custAddress" type="text" required placeholder="House no., street, landmark" />
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-field">
+              <label for="custCity">City *</label>
+              <input id="custCity" type="text" required placeholder="Varanasi" />
+            </div>
+            <div class="form-field">
+              <label for="custState">State *</label>
+              <input id="custState" type="text" required placeholder="Uttar Pradesh" />
+            </div>
+            <div class="form-field">
+              <label for="custPin">PIN Code *</label>
+              <input id="custPin" type="text" maxlength="6" required placeholder="221005" />
+            </div>
+          </div>
+          <div id="checkoutPinEta" class="pin-feedback" style="margin-top: 2px;"></div>
+        </div>
+
+        <div class="co-section">
+          <div class="co-sec-head">
+            <span class="co-num">02</span>
+            <h2>Gift Wrapping &amp; Note</h2>
+          </div>
+
+          <div class="wrap-pills" id="wrapPills">
+            <button class="wrap-pill active" data-seal="maroon" data-label="Maroon Wax Seal" type="button">Maroon Wax Seal</button>
+            <button class="wrap-pill" data-seal="gold" data-label="Gold Foil Tag" type="button">Gold Foil Tag</button>
+            <button class="wrap-pill" data-seal="ribbon" data-label="Satin Ribbon Wrap" type="button">Satin Ribbon Wrap</button>
+          </div>
+
+          <div class="form-field" style="margin-top: 14px;">
+            <label for="custNote">Message for Gift Card (optional)</label>
+            <textarea id="custNote" rows="2" maxlength="140" placeholder="Add a personal note to be handwritten inside..."></textarea>
+          </div>
+
+          <!-- Quiet Tactile Stationery Slip Preview -->
+          <div class="stationery-slip" id="stationerySlip" data-seal="maroon">
+            <div class="slip-left">
+              <span class="slip-label" id="kcSealBadge">MAROON WAX SEAL</span>
+              <strong id="kcRecipient">For Your Recipient</strong>
+              <p id="kcMessage">Handcrafted with care in Varanasi.</p>
+            </div>
+            <div class="slip-seal" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 64 44" fill="none"><path d="M32 22C25 10 10 8 8 20C6 32 22 36 32 22C42 8 58 10 56 20C54 32 39 36 32 22Z" stroke="#fbf6ec" stroke-width="3.6" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="co-section" style="border-bottom: none; padding-bottom: 0;">
+          <div class="co-sec-head">
+            <span class="co-num">03</span>
+            <h2>Payment</h2>
+          </div>
+
+          <div class="pay-options">
+            <label class="pay-card active" id="payOnlineLabel">
+              <input type="radio" name="payMode" value="online" checked />
+              <div style="flex:1;">
+                <div class="pay-row-top">
+                  <strong>Online Payment (UPI, GPay, Cards, NetBanking)</strong>
+                  <span class="pay-badges">UPI &middot; VISA &middot; MC</span>
+                </div>
+                <span class="pay-sub">Fast, encrypted checkout via Razorpay</span>
+              </div>
+            </label>
+
+            <label class="pay-card" id="payCodLabel">
+              <input type="radio" name="payMode" value="cod" id="payCodRadio" />
+              <div style="flex:1;">
+                <div class="pay-row-top">
+                  <strong>Cash on Delivery (COD)</strong>
+                </div>
+                <span class="pay-sub" id="codNoteText">Pay in cash or UPI at your doorstep</span>
+              </div>
+            </label>
+          </div>
+
+          <div id="codBlockedMsg" class="cod-alert" style="display:none;">
+            Personalised magazines and custom-note items require Online Prepaid payment.
+          </div>
+
+          <div id="checkoutError" class="checkout-error" style="display:none; margin-top: 14px;"></div>
+
+          <button class="btn-solid-pop" id="placeOrderBtn" type="submit" style="width: 100%; justify-content: center; padding: 16px; margin-top: 18px;">
+            Complete Order &bull; <span id="btnPayAmount">₹0</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- RIGHT 44%: WARM SAND STICKY BAG SUMMARY -->
+    <aside class="split-checkout-right">
+      <div class="co-summary-sticky">
+        <div class="co-summary-head">
+          <h2>Order Summary</h2>
+          <span><span id="cartCount">0</span> items</span>
+        </div>
+
+        <div class="ship-progress-box">
+          <div id="shipText" style="font-size: 0.8rem; font-weight: 700; margin-bottom: 7px;">Add ₹599 more for free shipping</div>
+          <div class="ship-track"><div id="shipBarFill" class="ship-fill"></div></div>
+        </div>
+
+        <div id="summaryItems" class="co-items-list"></div>
+
+        <div class="co-coupon-row">
+          <input id="couponInput" type="text" placeholder="Discount code (e.g. TOHFA10)" aria-label="Discount code" />
+          <button class="btn-outline-ink" id="applyCouponBtn" type="button">Apply</button>
+        </div>
+        <div id="couponMsg" class="pin-feedback" style="margin-bottom: 12px;"></div>
+
+        <div class="summary-totals">
+          <div><span>Subtotal</span><strong id="sumSubtotal">₹0</strong></div>
+          <div id="discountRow" style="display:none; color:#15803d;"><span>Discount</span><strong id="sumDiscount">-₹0</strong></div>
+          <div><span>Shipping</span><strong id="sumShipping">₹0</strong></div>
+          <div class="grand-total"><span>Total</span><strong id="sumTotal">₹0</strong></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- REFINED ORDER CONFIRMATION RECEIPT -->
+  <section id="orderSuccessView" class="page-section order-success-box" style="display:none; max-width: 780px; margin-top: 52px;">
+    <div class="receipt-check-wrap">
+      <svg class="receipt-check-svg" viewBox="0 0 52 52" width="48" height="48" aria-hidden="true">
+        <circle cx="26" cy="26" r="24" fill="none" stroke="#3c040b" stroke-width="2.2"/>
+        <path class="check-tick" d="M16 27l7 7 14-15" fill="none" stroke="#3c040b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <span class="section-kicker" id="recSealChoice">Maroon Wax Seal</span>
+        <h1 class="section-heading" style="font-size: 2.2rem;">Thank you, <span id="recName">Customer</span>.</h1>
+      </div>
+    </div>
+
+    <p style="color: var(--muted); margin: 14px 0 24px;">
+      Order <strong id="recOrderId" style="color: var(--maroon);">#TA-2026-0001</strong> is confirmed. We will reach out on WhatsApp if any photo proof is needed.
+    </p>
+
+    <div class="receipt-grid">
+      <div>
+        <h3>Items</h3>
+        <div id="recItems" style="margin: 12px 0;"></div>
+        <p style="font-size:0.9rem;"><strong>Payment:</strong> <span id="recPayMode"></span></p>
+        <p style="font-size:0.9rem;"><strong>Total:</strong> <span id="recTotal"></span></p>
+      </div>
+      <div>
+        <h3>Shipping To</h3>
+        <p id="recAddress" style="margin: 12px 0; color: var(--muted); font-size:0.9rem;"></p>
+        <p style="font-size:0.9rem;"><strong>Estimated Delivery:</strong> <span id="recEta"></span></p>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top: 26px;">
+      <button class="btn-solid-pop" id="sendWaReceiptBtn" type="button">Send Order on WhatsApp</button>
+      <a class="btn-outline-ink" href="./catalog.html">Continue Shopping</a>
+    </div>
+  </section>
+
+  <script type="module">
+    import { PRODUCTS, STORE_CONFIG, COUPONS, getCart, saveCart, clearCart, loadStoreData, escHtml } from './store-data.js';
+
+    let appliedCouponKey = '';
+    let selectedSeal = 'Maroon Wax Seal';
+    const form = document.getElementById('checkoutForm');
+    const pinInput = document.getElementById('custPin');
+    const codRadio = document.getElementById('payCodRadio');
+    const codLabel = document.getElementById('payCodLabel');
+    const codBlockedMsg = document.getElementById('codBlockedMsg');
+    const slip = document.getElementById('stationerySlip');
+
+    document.getElementById('custName').addEventListener('input', (e) => {
+      const v = e.target.value.trim();
+      document.getElementById('kcRecipient').textContent = v ? `For ${v}` : 'For Your Recipient';
+    });
+
+    document.getElementById('custNote').addEventListener('input', (e) => {
+      const v = e.target.value.trim();
+      document.getElementById('kcMessage').textContent = v || 'Handcrafted with care in Varanasi.';
+    });
+
+    document.querySelectorAll('#wrapPills .wrap-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#wrapPills .wrap-pill').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedSeal = btn.dataset.label;
+        slip.dataset.seal = btn.dataset.seal;
+        document.getElementById('kcSealBadge').textContent = selectedSeal.toUpperCase();
+      });
+    });
+
+    function hasCustomItems(cart) {
+      return cart.some((c) => {
+        const prod = PRODUCTS.find((p) => p.id === c.id);
+        return c.id.startsWith('mag-') || c.name.includes('(Note:') || (prod && prod.category === 'magazines');
+      });
+    }
+
+    function computeTotals() {
+      const cart = getCart();
+      const subtotal = cart.reduce((s, c) => s + c.price * c.qty, 0);
+      let discount = 0;
+      if (appliedCouponKey && COUPONS[appliedCouponKey]) {
+        const cp = COUPONS[appliedCouponKey];
+        if (subtotal >= cp.minSubtotal) {
+          discount = cp.type === 'percent' ? Math.round((subtotal * cp.value) / 100) : cp.value;
+        }
+      }
+      const afterDisc = Math.max(0, subtotal - discount);
+      const shipping = subtotal === 0 ? 0 : afterDisc >= STORE_CONFIG.freeShippingAbove ? 0 : STORE_CONFIG.shippingFee;
+      const total = afterDisc + shipping;
+      return { cart, subtotal, discount, shipping, total, afterDisc };
+    }
+
+    function renderCheckout() {
+      const { cart, subtotal, discount, shipping, total, afterDisc } = computeTotals();
+      document.getElementById('cartCount').textContent = String(cart.reduce((s, c) => s + c.qty, 0));
+
+      const pct = Math.min(100, Math.round((afterDisc / STORE_CONFIG.freeShippingAbove) * 100));
+      document.getElementById('shipBarFill').style.width = `${pct}%`;
+      const shipText = document.getElementById('shipText');
+      if (afterDisc >= STORE_CONFIG.freeShippingAbove) {
+        shipText.textContent = 'Free pan-India shipping unlocked.';
+        shipText.style.color = '#15803d';
+      } else {
+        shipText.textContent = `Add ₹${STORE_CONFIG.freeShippingAbove - afterDisc} more for free shipping`;
+        shipText.style.color = 'var(--maroon)';
+      }
+
+      const itemsEl = document.getElementById('summaryItems');
+      if (cart.length === 0) {
+        itemsEl.innerHTML = `<p style="color:var(--muted); font-size:0.9rem;">Your bag is empty. <a href="./catalog.html" style="color:var(--maroon);font-weight:700;">Browse products</a></p>`;
+        document.getElementById('placeOrderBtn').disabled = true;
+      } else {
+        document.getElementById('placeOrderBtn').disabled = false;
+        itemsEl.innerHTML = cart
+          .map((c, i) => {
+            const prod = PRODUCTS.find((p) => p.id === c.id);
+            const thumb = c.img || prod?.img || './assets/originals/ladoo-candle.jpg';
+            return `
+            <div class="co-item-row">
+              <div class="co-item-thumb">
+                <img src="${thumb}" alt="${c.name}" />
+                <span>${c.qty}</span>
+              </div>
+              <div class="co-item-meta">
+                <strong>${c.name}</strong>
+                <span>₹${c.price} each</span>
+              </div>
+              <div class="co-item-right">
+                <strong>₹${c.price * c.qty}</strong>
+                <button class="close-btn" data-rm="${i}" type="button" aria-label="Remove item" style="width:24px;height:24px;font-size:0.95rem;">&minus;</button>
+              </div>
+            </div>
+          `;
+          })
+          .join('');
+
+        itemsEl.querySelectorAll('[data-rm]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const c = getCart();
+            const idx = Number(b.dataset.rm);
+            if (c[idx].qty > 1) c[idx].qty -= 1;
+            else c.splice(idx, 1);
+            saveCart(c);
+            renderCheckout();
+          });
+        });
+      }
+
+      const customLocked = hasCustomItems(cart);
+      if (customLocked) {
+        codRadio.disabled = true;
+        codLabel.classList.add('disabled');
+        codBlockedMsg.style.display = 'block';
+        document.querySelector('input[name="payMode"][value="online"]').checked = true;
+        syncPayCards();
+      } else {
+        codRadio.disabled = false;
+        codLabel.classList.remove('disabled');
+        codBlockedMsg.style.display = 'none';
+      }
+
+      document.getElementById('sumSubtotal').textContent = `₹${subtotal}`;
+      const discRow = document.getElementById('discountRow');
+      if (discount > 0) {
+        discRow.style.display = 'flex';
+        document.getElementById('sumDiscount').textContent = `-₹${discount}`;
+      } else {
+        discRow.style.display = 'none';
+      }
+      document.getElementById('sumShipping').textContent = shipping === 0 ? 'FREE' : `₹${shipping}`;
+      document.getElementById('sumTotal').textContent = `₹${total}`;
+      document.getElementById('btnPayAmount').textContent = `₹${total}`;
+    }
+
+    function syncPayCards() {
+      const mode = document.querySelector('input[name="payMode"]:checked')?.value || 'online';
+      document.getElementById('payOnlineLabel').classList.toggle('active', mode === 'online');
+      document.getElementById('payCodLabel').classList.toggle('active', mode === 'cod');
+    }
+    document.querySelectorAll('input[name="payMode"]').forEach((r) => r.addEventListener('change', syncPayCards));
+
+    document.getElementById('applyCouponBtn').addEventListener('click', async () => {
+      const code = document.getElementById('couponInput').value.trim().toUpperCase();
+      const msg = document.getElementById('couponMsg');
+      const { subtotal } = computeTotals();
+      if (!code) {
+        appliedCouponKey = '';
+        msg.style.color = '#b91c1c';
+        msg.textContent = 'Enter a discount code.';
+        renderCheckout();
+        return;
+      }
+      try {
+        const res = await fetch('./api/validate-coupon', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code, subtotal })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.valid) {
+          appliedCouponKey = '';
+          msg.style.color = '#b91c1c';
+          msg.textContent = data.error || 'Invalid discount code.';
+          renderCheckout();
+          return;
+        }
+        COUPONS[data.coupon.code] = data.coupon;
+        appliedCouponKey = data.coupon.code;
+        msg.style.color = '#15803d';
+        msg.textContent = `Applied ${data.coupon.label}`;
+        renderCheckout();
+      } catch {
+        if (!COUPONS[code]) {
+          appliedCouponKey = '';
+          msg.style.color = '#b91c1c';
+          msg.textContent = 'Invalid discount code.';
+          renderCheckout();
+          return;
+        }
+        if (subtotal < COUPONS[code].minSubtotal) {
+          msg.style.color = '#b91c1c';
+          msg.textContent = `Minimum order ₹${COUPONS[code].minSubtotal} required for ${code}.`;
+          return;
+        }
+        appliedCouponKey = code;
+        msg.style.color = '#15803d';
+        msg.textContent = `Applied ${COUPONS[code].label}`;
+        renderCheckout();
+      }
+    });
+
+    pinInput.addEventListener('input', () => {
+      const pin = pinInput.value.trim();
+      const eta = document.getElementById('checkoutPinEta');
+      if (/^\d{6}$/.test(pin)) {
+        eta.style.color = '#15803d';
+        eta.textContent = pin.startsWith('221')
+          ? 'Local Varanasi Express: 1–2 business days.'
+          : 'Tracked Pan-India Shipping: 3–5 business days.';
+      } else {
+        eta.textContent = '';
+      }
+    });
+
+    function showReceipt(orderResult, details) {
+      const { name, phone, addr, city, state, pin, note, mode, finalItems, finalTotal } = details;
+      const orderCode = orderResult.orderCode;
+      const payLabel =
+        mode === 'online'
+          ? `Online Prepaid (${orderResult.paymentStatus || 'Confirmed'})`
+          : 'Cash on Delivery (COD)';
+      const etaText = pin.startsWith('221') ? '1–2 days (Varanasi Express)' : '3–5 business days (Pan-India)';
+
+      document.getElementById('recName').textContent = name;
+      document.getElementById('recSealChoice').textContent = selectedSeal;
+      document.getElementById('recOrderId').textContent = `#${orderCode}`;
+      document.getElementById('recPayMode').textContent = payLabel;
+      document.getElementById('recTotal').textContent = `₹${finalTotal}`;
+      document.getElementById('recAddress').textContent = `${addr}, ${city}, ${state} - ${pin} | Ph: ${phone}`;
+      document.getElementById('recEta').textContent = etaText;
+      document.getElementById('recItems').innerHTML = finalItems
+        .map((c) => `<div style="font-size:0.9rem; margin-bottom:4px;">• ${escHtml(c.name)} &times; ${c.qty} — <strong>₹${c.price * c.qty}</strong></div>`)
+        .join('');
+
+      document.getElementById('sendWaReceiptBtn').onclick = () => {
+        const lines = finalItems.map((c) => `• ${c.name} x${c.qty} (₹${c.price * c.qty})`).join('\n');
+        const extra = note ? `\nNote: ${note}` : '';
+        const text = encodeURIComponent(
+          `Hi Tohfa Adda! Order #${orderCode}\nWrap: ${selectedSeal}\nName: ${name} (${phone})\nAddress: ${addr}, ${city}, ${state} - ${pin}\nPayment: ${payLabel}\n\nItems:\n${lines}\nTotal: ₹${finalTotal}${extra}`
+        );
+        window.open(`https://api.whatsapp.com/send?phone=${STORE_CONFIG.whatsappNumber}&text=${text}`, '_blank', 'noopener');
+      };
+
+      clearCart();
+      document.getElementById('crumbStep').textContent = 'Confirmed';
+      document.getElementById('checkoutView').style.display = 'none';
+      document.getElementById('orderSuccessView').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function loadRazorpayScript() {
+      if (window.Razorpay) return Promise.resolve(true);
+      return new Promise((resolve) => {
+        const s = document.createElement('script');
+        s.src = 'https://checkout.razorpay.com/v1/checkout.js';
+        s.onload = () => resolve(true);
+        s.onerror = () => resolve(false);
+        document.head.appendChild(s);
+      });
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('checkoutError');
+      const placeBtn = document.getElementById('placeOrderBtn');
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const email = document.getElementById('custEmail').value.trim();
+      const addr = document.getElementById('custAddress').value.trim();
+      const city = document.getElementById('custCity').value.trim();
+      const state = document.getElementById('custState').value.trim();
+      const pin = pinInput.value.trim();
+      const note = document.getElementById('custNote').value.trim();
+      const mode = document.querySelector('input[name="payMode"]:checked')?.value || 'online';
+
+      const { cart, total } = computeTotals();
+      if (cart.length === 0) return;
+
+      if (!name || !/^\d{10}$/.test(phone) || !addr || !city || !state || !/^\d{6}$/.test(pin)) {
+        err.style.display = 'block';
+        err.textContent = 'Please complete all required delivery fields with a 10-digit mobile number and 6-digit PIN code.';
+        return;
+      }
+      err.style.display = 'none';
+      placeBtn.disabled = true;
+      placeBtn.style.opacity = '0.7';
+
+      try {
+        const res = await fetch('./api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            phone,
+            email,
+            address: addr,
+            city,
+            state,
+            pin,
+            wrapSeal: selectedSeal,
+            giftNote: note,
+            couponCode: appliedCouponKey,
+            paymentMethod: mode,
+            items: cart.map((c) => ({ id: c.id, name: c.name, qty: c.qty }))
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          err.style.display = 'block';
+          err.textContent = data.error || 'Could not place order. Please review your details.';
+          placeBtn.disabled = false;
+          placeBtn.style.opacity = '1';
+          return;
+        }
+
+        if (mode === 'online' && data.razorpayKeyId && data.razorpayOrderId) {
+          const loaded = await loadRazorpayScript();
+          if (loaded && window.Razorpay) {
+            const rzp = new window.Razorpay({
+              key: data.razorpayKeyId,
+              amount: data.total * 100,
+              currency: 'INR',
+              name: 'Tohfa Adda',
+              description: `Order #${data.orderCode}`,
+              order_id: data.razorpayOrderId,
+              prefill: { name, contact: phone, email },
+              theme: { color: '#3c040b' },
+              handler: async (resp) => {
+                await fetch('./api/payments/verify', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ orderCode: data.orderCode, ...resp })
+                });
+                data.paymentStatus = 'Paid';
+                showReceipt(data, { name, phone, addr, city, state, pin, note, mode, finalItems: data.items || cart, finalTotal: data.total ?? total });
+              },
+              modal: {
+                ondismiss: () => {
+                  placeBtn.disabled = false;
+                  placeBtn.style.opacity = '1';
+                  err.style.display = 'block';
+                  err.textContent = `Order #${data.orderCode} saved as pending payment. Complete payment or contact support on WhatsApp.`;
+                }
+              }
+            });
+            rzp.open();
+            return;
+          }
+        }
+
+        showReceipt(data, {
+          name,
+          phone,
+          addr,
+          city,
+          state,
+          pin,
+          note,
+          mode,
+          finalItems: data.items || cart,
+          finalTotal: data.total ?? total
+        });
+      } catch {
+        err.style.display = 'block';
+        err.textContent = 'Server connection error. Please ensure Tohfa Adda backend is running.';
+        placeBtn.disabled = false;
+        placeBtn.style.opacity = '1';
+      }
+    });
+
+    renderCheckout();
+    loadStoreData().then(renderCheckout);
+  </script>
+</body>
+</html>

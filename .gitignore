@@ -1,0 +1,7 @@
+data/*.db*
+data/.session_secret
+__pycache__/
+*.pyc
+.env
+assets/uploads/*
+!assets/uploads/.gitkeep
