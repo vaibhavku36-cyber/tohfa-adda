@@ -92,7 +92,7 @@
         <div class="hero-copy">
           <div class="hero-eyebrow-row">
             <span class="editorial-tag" id="heroSlideTag">Diwali Special</span>
-            <span class="rating-pill">5.0 ★ Google Rated &middot; 1,000+ Orders</span>
+            <span class="rating-pill" id="heroRatingPill">5.0 ★ Google Rated &middot; 1,000+ Orders</span>
           </div>
 
           <h1 class="hero-headline" id="heroHeadline">
@@ -153,12 +153,12 @@
     <!-- SECTION 2: PERFECT GIFTING + 2-UP SHOWCASE -->
     <section class="page-section reveal" id="perfect-gifting">
       <div class="perfect-intro">
-        <span class="section-kicker">Your One-Stop Gifting Point</span>
-        <h2 class="section-heading">Perfect Gifting</h2>
-        <p class="perfect-lead">
+        <span class="section-kicker" id="perfKicker">Your One-Stop Gifting Point</span>
+        <h2 class="section-heading" id="perfHeading">Perfect Gifting</h2>
+        <p class="perfect-lead" id="perfLead">
           With our exclusive range of gifts, hampers, and scented candles collection—handcrafted in Varanasi to make every unboxing unforgettable.
         </p>
-        <a href="./catalog.html" class="btn-solid-pop magnetic-btn">Find the Perfect Gift</a>
+        <a href="./catalog.html" class="btn-solid-pop magnetic-btn" id="perfCta">Find the Perfect Gift</a>
       </div>
 
       <div class="two-up-grid">
@@ -185,7 +185,7 @@
     </section>
 
     <div class="section-ticker" aria-hidden="true">
-      <div class="ticker-track">
+      <div class="ticker-track" id="tickerTrack0">
         <span>NEW ANNOUNCEMENT — SPIDER-MAN HAMPER IS LIVE NOW!</span>
         <span>&bull;</span>
         <span>NEW ANNOUNCEMENT — SPIDER-MAN HAMPER IS LIVE NOW!</span>
@@ -199,10 +199,10 @@
       <div class="band-inner">
         <div class="orbit-header">
           <div>
-            <span class="section-kicker" style="color: var(--gold);">Signature Showcase</span>
-            <h2 class="section-heading" style="color: var(--ivory);">Explore Our Craft in 360&deg;</h2>
+            <span class="section-kicker" id="orbitKicker" style="color: var(--gold);">Signature Showcase</span>
+            <h2 class="section-heading" id="orbitHeading" style="color: var(--ivory);">Explore Our Craft in 360&deg;</h2>
           </div>
-          <p class="orbit-sub">
+          <p class="orbit-sub" id="orbitSub">
             Rotate the showcase or select any creation below to view full details and custom options.
           </p>
         </div>
@@ -233,8 +233,8 @@
     <section class="page-section reveal" id="new-arrivals">
       <div class="section-head">
         <div>
-          <span class="section-kicker">Featured Bestsellers</span>
-          <h2 class="section-heading">New Arrivals</h2>
+          <span class="section-kicker" id="arrivalsKicker">Featured Bestsellers</span>
+          <h2 class="section-heading" id="arrivalsHeading">New Arrivals</h2>
         </div>
         <a href="./catalog.html?view=bestsellers" class="btn-outline-ink">View All &rarr;</a>
       </div>
@@ -246,9 +246,9 @@
     <section class="band-espresso reveal" id="gifting-guide">
       <div class="band-inner guide-split-editorial">
         <div class="guide-left">
-          <span class="section-kicker" style="color: var(--gold);">The Gifting Guide</span>
-          <h2 class="section-heading" style="color: var(--ivory);">Choose their vibe.</h2>
-          <p class="guide-desc">
+          <span class="section-kicker" id="guideHeadKicker" style="color: var(--gold);">The Gifting Guide</span>
+          <h2 class="section-heading" id="guideHeadTitle" style="color: var(--ivory);">Choose their vibe.</h2>
+          <p class="guide-desc" id="guideHeadDesc">
             Select an occasion to reveal our recommended gift—crafted in small batches in Varanasi.
           </p>
 
@@ -292,7 +292,7 @@
     </section>
 
     <div class="section-ticker alt-ticker" aria-hidden="true">
-      <div class="ticker-track">
+      <div class="ticker-track" id="tickerTrack1">
         <span>SPECIAL CUSTOMISED GIFTS SO THAT YOU MAKE THEM FEEL SPECIAL!</span>
         <span>&bull;</span>
         <span>SPECIAL CUSTOMISED GIFTS SO THAT YOU MAKE THEM FEEL SPECIAL!</span>
@@ -306,17 +306,17 @@
       <div class="spidey-editorial">
         <div class="spidey-visual tilt-3d-subtle">
           <img id="spideyFeatureImg" src="./assets/originals/spidey-story.jpg" alt="Original Spidey Special Hamper" />
-          <div class="spidey-float-tag">Inside: 7+ Fan Collectibles</div>
+          <div class="spidey-float-tag" id="spideyFloatTag">Inside: 7+ Fan Collectibles</div>
         </div>
 
         <div class="spidey-copy">
-          <span class="section-kicker">Limited Collector Feature</span>
-          <h2 class="section-heading">Spidey Special</h2>
-          <p class="spidey-lead">
+          <span class="section-kicker" id="spideyKicker">Limited Collector Feature</span>
+          <h2 class="section-heading" id="spideyHeading">Spidey Special</h2>
+          <p class="spidey-lead" id="spideyLead">
             Celebrating Spider-Man fandom with a hand-curated hamper built from scratch—combining cozy artisanal craft with playful superhero merch.
           </p>
 
-          <ul class="spidey-hairline-list">
+          <ul class="spidey-hairline-list" id="spideyBullets">
             <li>Daily Wishes Spider-Man Birthday Issue</li>
             <li>Custom Character Desk Calendar &amp; Keychain</li>
             <li>Hand-Poured Marbled Jar Candle + Crochet Tulip Bouquet</li>
@@ -324,8 +324,8 @@
           </ul>
 
           <div class="spidey-cta-row">
-            <a class="btn-solid-pop magnetic-btn" href="./product.html?id=spidey-small">View Small Hamper (₹999)</a>
-            <a class="btn-outline-ink" href="./product.html?id=spidey-large">View Large Hamper (₹1,499)</a>
+            <a class="btn-solid-pop magnetic-btn" id="spideyBtn1" href="./product.html?id=spidey-small">View Small Hamper (₹999)</a>
+            <a class="btn-outline-ink" id="spideyBtn2" href="./product.html?id=spidey-large">View Large Hamper (₹1,499)</a>
           </div>
         </div>
       </div>
@@ -356,9 +356,9 @@
         </div>
 
         <div class="mag-builder-controls">
-          <span class="section-kicker" style="color: var(--gold);">Look Book &bull; Custom Magazine</span>
-          <h2 class="section-heading" style="color: var(--ivory);">Personalise your very own glossy magazine.</h2>
-          <p class="mag-builder-desc">
+          <span class="section-kicker" id="lbKicker" style="color: var(--gold);">Look Book &bull; Custom Magazine</span>
+          <h2 class="section-heading" id="lbHeading" style="color: var(--ivory);">Personalise your very own glossy magazine.</h2>
+          <p class="mag-builder-desc" id="lbDesc">
             Switch between our original Vogue Raksha Bandhan issue, Daily Wishes Spider-Man edition, or Customised Spidey Card, and preview your custom cover line live.
           </p>
 
@@ -391,7 +391,7 @@
     </section>
 
     <div class="section-ticker" aria-hidden="true">
-      <div class="ticker-track">
+      <div class="ticker-track" id="tickerTrack2">
         <span>BEAUTIFUL CUSTOMISED MAGAZINE FOR YOUR SPECIAL ONE!</span>
         <span>&bull;</span>
         <span>BEAUTIFUL CUSTOMISED MAGAZINE FOR YOUR SPECIAL ONE!</span>
@@ -404,12 +404,12 @@
     <section class="band-espresso reveal" id="corporate">
       <div class="band-inner corp-grid-editorial">
         <div class="corp-left">
-          <span class="section-kicker" style="color: var(--gold);">Gifting Partner &bull; @thevetoconclave</span>
-          <h2 class="section-heading" style="color: var(--ivory);">Corporate, Conclave &amp; Wedding Bulk Orders</h2>
-          <p>
+          <span class="section-kicker" id="corpKicker" style="color: var(--gold);">Gifting Partner &bull; @thevetoconclave</span>
+          <h2 class="section-heading" id="corpHeading" style="color: var(--ivory);">Corporate, Conclave &amp; Wedding Bulk Orders</h2>
+          <p id="corpDesc">
             From university conclaves to festive corporate hampers and wedding favours, we craft 15 to 500+ custom-labelled candles and gift boxes dispatched straight from Varanasi.
           </p>
-          <a class="btn-solid-pop" href="https://api.whatsapp.com/send?phone=919214090729&text=Hi%20Tohfa%20Adda!%20I%20would%20like%20a%20corporate/bulk%20gifting%20quote." target="_blank" rel="noopener">
+          <a class="btn-solid-pop" id="corpCta" href="https://api.whatsapp.com/send?phone=919214090729&text=Hi%20Tohfa%20Adda!%20I%20would%20like%20a%20corporate/bulk%20gifting%20quote." target="_blank" rel="noopener">
             Get Bulk Quote on WhatsApp
           </a>
         </div>
@@ -461,7 +461,7 @@
     </section>
 
     <div class="section-ticker alt-ticker" aria-hidden="true">
-      <div class="ticker-track">
+      <div class="ticker-track" id="tickerTrack3">
         <span>TOHFA ADDA — YOUR ONE-STOP GIFTING POINT!</span>
         <span>&bull;</span>
         <span>TOHFA ADDA — YOUR ONE-STOP GIFTING POINT!</span>
@@ -474,8 +474,8 @@
     <section class="page-section reveal" id="whos-flexin">
       <div class="section-head">
         <div>
-          <span class="section-kicker">@tohfa.adda &bull; 1,000+ Orders Delivered</span>
-          <h2 class="section-heading">Who's Flexin'</h2>
+          <span class="section-kicker" id="flexKicker">@tohfa.adda &bull; 1,000+ Orders Delivered</span>
+          <h2 class="section-heading" id="flexHeading">Who's Flexin'</h2>
         </div>
         <div class="flexin-controls">
           <button class="circle-arrow" id="flexPrevBtn" type="button" aria-label="Scroll gallery left">&larr;</button>
@@ -516,16 +516,16 @@
     <section class="page-section reveal" id="reviews" style="margin-bottom: 96px;">
       <div class="section-head">
         <div>
-          <span class="section-kicker">5.0 Rating from Verified Buyers</span>
-          <h2 class="section-heading">Our Google Reviews</h2>
+          <span class="section-kicker" id="revKicker">5.0 Rating from Verified Buyers</span>
+          <h2 class="section-heading" id="revHeading">Our Google Reviews</h2>
         </div>
         <div class="google-score-pill">
-          <strong>5.0</strong>
-          <span>★★★★★ Google Verified</span>
+          <strong id="revScore">5.0</strong>
+          <span id="revScoreLabel">★★★★★ Google Verified</span>
         </div>
       </div>
 
-      <div class="reviews-row">
+      <div class="reviews-row" id="reviewsRow">
         <article class="google-review">
           <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
           <p>"Candle itna accha ki mujhe ab uski aadat ho gaii hai — the fragrance feels so soothing every evening."</p>
@@ -589,12 +589,12 @@
 
   <!-- Dismissible Dialed-Style Floating Featured Quick-Buy Widget -->
   <div class="floating-quick-drop" id="floatingQuickDrop">
-    <img src="./assets/originals/ladoo-candle.jpg" alt="Ladoo Candle" />
+    <img id="fqdImg" src="./assets/originals/ladoo-candle.jpg" alt="Ladoo Candle" />
     <div class="fqd-meta">
-      <small>Featured Drop</small>
-      <strong>Ladoo Candle &bull; ₹119</strong>
+      <small id="fqdLabel">Featured Drop</small>
+      <strong id="fqdTitle">Ladoo Candle &bull; ₹119</strong>
     </div>
-    <a class="fqd-buy" href="./product.html?id=ladoo-candle">Buy</a>
+    <a class="fqd-buy" id="fqdBuyLink" href="./product.html?id=ladoo-candle">Buy</a>
     <button class="fqd-close" id="dismissQuickDrop" type="button" aria-label="Dismiss featured drop">&times;</button>
   </div>
 

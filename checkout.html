@@ -220,7 +220,7 @@
   </section>
 
   <script type="module">
-    import { PRODUCTS, STORE_CONFIG, COUPONS, getCart, saveCart, clearCart, loadStoreData, escHtml } from './store-data.js';
+    import { PRODUCTS, STORE_CONFIG, SITE_CONFIG, COUPONS, getCart, saveCart, clearCart, loadStoreData, escHtml } from './store-data.js';
 
     let appliedCouponKey = '';
     let selectedSeal = 'Maroon Wax Seal';
@@ -582,8 +582,41 @@
       }
     });
 
+    function applySiteCheckoutConfig() {
+      if (Array.isArray(SITE_CONFIG.wrapOptions) && SITE_CONFIG.wrapOptions.length) {
+        const sealThemes = ['maroon', 'gold', 'ribbon'];
+        const pillsBox = document.getElementById('wrapPills');
+        pillsBox.innerHTML = SITE_CONFIG.wrapOptions
+          .map((lbl, idx) => `<button class="wrap-pill ${idx === 0 ? 'active' : ''}" data-seal="${sealThemes[idx % sealThemes.length]}" data-label="${escHtml(lbl)}" type="button">${escHtml(lbl)}</button>`)
+          .join('');
+        selectedSeal = SITE_CONFIG.wrapOptions[0];
+        slip.dataset.seal = 'maroon';
+        document.getElementById('kcSealBadge').textContent = selectedSeal.toUpperCase();
+        pillsBox.querySelectorAll('.wrap-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            pillsBox.querySelectorAll('.wrap-pill').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedSeal = btn.dataset.label;
+            slip.dataset.seal = btn.dataset.seal;
+            document.getElementById('kcSealBadge').textContent = selectedSeal.toUpperCase();
+          });
+        });
+      }
+      if (SITE_CONFIG.codEnabled === false) {
+        codLabel.style.display = 'none';
+        codRadio.disabled = true;
+        document.querySelector('input[name="payMode"][value="online"]').checked = true;
+        syncPayCards();
+      } else {
+        codLabel.style.display = '';
+      }
+    }
+
     renderCheckout();
-    loadStoreData().then(renderCheckout);
+    loadStoreData().then(() => {
+      applySiteCheckoutConfig();
+      renderCheckout();
+    });
   </script>
 </body>
 </html>

@@ -125,7 +125,29 @@
       flex-wrap: wrap;
       align-items: center;
     }
+    .admin-body, .admin-body * {
+      box-sizing: border-box;
+    }
+    .admin-body .form-grid-2,
+    .admin-body .form-grid-3 {
+      display: grid;
+      gap: 12px;
+      width: 100%;
+    }
+    .admin-body .form-grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .admin-body .form-grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .admin-body .form-field {
+      min-width: 0;
+      width: 100%;
+    }
     .admin-input, .admin-select, .admin-textarea {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       font-family: inherit;
       font-size: 0.88rem;
       padding: 9px 13px;
@@ -137,6 +159,66 @@
     }
     .admin-input:focus, .admin-select:focus, .admin-textarea:focus {
       border-color: var(--maroon);
+    }
+    .upload-row {
+      display: grid;
+      grid-template-columns: 50px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      width: 100%;
+      min-width: 0;
+    }
+    .upload-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+      background: var(--sand);
+      color: var(--maroon);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .upload-pill:hover {
+      background: var(--maroon);
+      color: var(--ivory);
+    }
+    .hp-subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .hp-subtab {
+      border: 1px solid var(--hairline);
+      background: #fff;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hp-subtab.active {
+      background: var(--sand);
+      border-color: var(--maroon);
+      color: var(--maroon);
+    }
+    .vis-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      background: #fdfaf3;
+      font-size: 0.86rem;
+      font-weight: 600;
     }
     .admin-table-wrap {
       background: #fff;
@@ -225,6 +307,8 @@
       border: 1px solid var(--hairline);
       border-radius: 14px;
       padding: 24px;
+      min-width: 0;
+      overflow: hidden;
     }
     .admin-panel h3 {
       font-family: var(--serif);
@@ -268,10 +352,12 @@
       display: none;
     }
     .toast-bar.show { display: block; }
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .kpi-cell { border-bottom: 1px solid var(--hairline); }
-      .admin-card-grid { grid-template-columns: 1fr; }
+      .admin-card-grid,
+      .admin-body .form-grid-2,
+      .admin-body .form-grid-3 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -327,7 +413,8 @@
     <nav class="admin-tabs" aria-label="Admin sections">
       <button class="admin-tab active" data-tab="orders" type="button">Orders</button>
       <button class="admin-tab" data-tab="products" type="button">Products</button>
-      <button class="admin-tab" data-tab="homepage" type="button">Homepage &amp; 360&deg;</button>
+      <button class="admin-tab" data-tab="homepage" type="button">Homepage Studio</button>
+      <button class="admin-tab" data-tab="site" type="button">Site &amp; Policies</button>
       <button class="admin-tab" data-tab="coupons" type="button">Offers &amp; Coupons</button>
       <button class="admin-tab" data-tab="settings" type="button">Store Settings</button>
     </nav>
@@ -396,126 +483,344 @@
       </div>
     </section>
 
-    <!-- TAB: HOMEPAGE & 360 -->
+    <!-- TAB: HOMEPAGE STUDIO -->
     <section id="tabHomepage" style="display:none;">
       <div class="admin-toolbar">
         <div>
-          <strong style="font-family:var(--serif); font-size:1.15rem; color:var(--maroon);">Homepage Visuals &amp; 360&deg; 3D Carousel</strong>
-          <div style="font-size:0.82rem; color:var(--muted);">Swap hero banners, 2-up showcase photos, or any of the 6 rotating 360&deg; 3D cards.</div>
+          <strong style="font-family:var(--serif); font-size:1.18rem; color:var(--maroon);">Homepage Studio — Full Page CMS</strong>
+          <div style="font-size:0.82rem; color:var(--muted);">Edit any heading, banner text, photo, 360&deg; card, rolling ticker, or toggle sections On/Off anytime.</div>
         </div>
-        <button id="saveHomepageBtn" class="admin-btn-primary" type="button">Save Homepage &amp; 360&deg;</button>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button id="resetHomepageBtn" class="admin-btn-sm" type="button">Reset Defaults</button>
+          <button id="saveHomepageBtn" class="admin-btn-primary" type="button">Save All Homepage Changes</button>
+        </div>
+      </div>
+
+      <div class="hp-subtabs" role="tablist" aria-label="Homepage sections">
+        <button class="hp-subtab active" data-hpsub="hero" type="button">Hero Banner (3 Slides)</button>
+        <button class="hp-subtab" data-hpsub="orbit" type="button">360&deg; 3D Showcase</button>
+        <button class="hp-subtab" data-hpsub="sections" type="button">Sections &amp; Featured</button>
+        <button class="hp-subtab" data-hpsub="gallery" type="button">Gallery &amp; Reviews</button>
+        <button class="hp-subtab" data-hpsub="tickers" type="button">Tickers &amp; Visibility</button>
+      </div>
+
+      <!-- SUBTAB 1: HERO BANNER -->
+      <div id="hpSubHero" class="admin-card-grid">
+        <div class="admin-panel">
+          <h3>Hero Slide Content</h3>
+          <div style="display:grid; gap:14px;">
+            <div class="form-field">
+              <label for="hpHeroRating">Top Rating Badge</label>
+              <input id="hpHeroRating" class="admin-input" type="text" />
+            </div>
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label for="hpSlideKey">Select Slide to Edit</label>
+                <select id="hpSlideKey" class="admin-select">
+                  <option value="festive">Slide 1 — Theme Festive</option>
+                  <option value="spidey">Slide 2 — Theme Spidey</option>
+                  <option value="lucia">Slide 3 — Theme Lucia</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="hpSlideTag">Slide Tab Label</label>
+                <input id="hpSlideTag" class="admin-input" type="text" />
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="hpSlideHeadline">Main Headline (use &lt;em&gt;word&lt;/em&gt; for highlight)</label>
+              <input id="hpSlideHeadline" class="admin-input" type="text" />
+            </div>
+            <div class="form-field">
+              <label for="hpSlideSubcopy">Hero Subtitle Paragraph</label>
+              <textarea id="hpSlideSubcopy" class="admin-textarea" rows="3"></textarea>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label for="hpSlideCta">Primary Button Text</label>
+                <input id="hpSlideCta" class="admin-input" type="text" />
+              </div>
+              <div class="form-field">
+                <label for="hpSlideCtaHref">Button Link</label>
+                <input id="hpSlideCtaHref" class="admin-input" type="text" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <h3>Hero Slide Photos &amp; Featured Chip</h3>
+          <div style="display:grid; gap:16px;">
+            <div class="form-field">
+              <label for="hpSlideProd">Floating Chip Linked Product</label>
+              <select id="hpSlideProd" class="admin-select"></select>
+            </div>
+            <div class="form-field">
+              <label>Main Hero Photo</label>
+              <div class="upload-row">
+                <img id="hpMainPreview" class="prod-thumb" src="./assets/originals/ladoo-candle.jpg" alt="Hero main" />
+                <input id="hpMainImg" class="admin-input" type="text" />
+                <label class="upload-pill">Upload<input id="hpMainFile" type="file" hidden accept="image/png,image/jpeg,image/webp" /></label>
+              </div>
+            </div>
+            <div class="form-field">
+              <label>Floating Accent Photo (bottom-right)</label>
+              <div class="upload-row">
+                <img id="hpFloatPreview" class="prod-thumb" src="./assets/originals/dreamy-daisy.jpg" alt="Hero float" />
+                <input id="hpFloatImg" class="admin-input" type="text" />
+                <label class="upload-pill">Upload<input id="hpFloatFile" type="file" hidden accept="image/png,image/jpeg,image/webp" /></label>
+              </div>
+            </div>
+            <div style="padding:14px; border:1px solid var(--hairline); border-radius:12px; background:#fdfaf3; display:grid; gap:10px;">
+              <strong style="font-size:0.84rem; color:var(--maroon);">Bottom-Left Corner Quick Drop Pill</strong>
+              <div class="form-grid-2">
+                <input id="hpDropLabel" class="admin-input" type="text" placeholder="Featured Drop" />
+                <input id="hpDropTitle" class="admin-input" type="text" placeholder="Ladoo Candle • ₹119" />
+              </div>
+              <div class="upload-row">
+                <img id="hpDropPreview" class="prod-thumb" src="./assets/originals/ladoo-candle.jpg" alt="Quick drop" />
+                <input id="hpDropImg" class="admin-input" type="text" />
+                <label class="upload-pill">Upload<input id="hpDropFile" type="file" hidden accept="image/png,image/jpeg,image/webp" /></label>
+              </div>
+              <input id="hpDropHref" class="admin-input" type="text" placeholder="./product.html?id=ladoo-candle" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 2: 360° ORBIT -->
+      <div id="hpSubOrbit" style="display:none;">
+        <div class="admin-panel" style="margin-bottom:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+            <div>
+              <h3 style="margin-bottom:4px;">360&deg; Spinning Collection (6 Orbit Cards)</h3>
+              <span style="font-size:0.82rem; color:var(--muted);">Customize headings, all 6 rotating 3D card photos, captions, and spin speed.</span>
+            </div>
+            <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
+              <label style="display:flex; align-items:center; gap:6px; font-size:0.84rem; font-weight:600; cursor:pointer;">
+                <input id="hpOrbitAutoSpin" type="checkbox" checked /> Auto-Spin 360&deg;
+              </label>
+              <select id="hpOrbitSpeed" class="admin-select" style="width:auto;">
+                <option value="0.0006">Slow Spin</option>
+                <option value="0.0012" selected>Gentle Default</option>
+                <option value="0.0022">Lively Spin</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-3" style="margin-bottom:18px;">
+            <div class="form-field"><label for="hpOrbitKicker">Section Kicker</label><input id="hpOrbitKicker" class="admin-input" type="text" /></div>
+            <div class="form-field"><label for="hpOrbitHeading">Section Heading</label><input id="hpOrbitHeading" class="admin-input" type="text" /></div>
+            <div class="form-field"><label for="hpOrbitSub">Section Subtitle</label><input id="hpOrbitSub" class="admin-input" type="text" /></div>
+          </div>
+          <div id="orbitCardsEditorGrid" class="admin-card-grid"></div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 3: SECTIONS & FEATURED -->
+      <div id="hpSubSections" style="display:none;">
+        <div class="admin-card-grid" style="margin-bottom:20px;">
+          <div class="admin-panel">
+            <h3>Perfect Gifting &amp; 2-Up Cards</h3>
+            <div style="display:grid; gap:12px;">
+              <div class="form-grid-2">
+                <div class="form-field"><label>Kicker</label><input id="hpPerfKicker" class="admin-input" type="text" /></div>
+                <div class="form-field"><label>Heading</label><input id="hpPerfHeading" class="admin-input" type="text" /></div>
+              </div>
+              <div class="form-field"><label>Intro Paragraph</label><textarea id="hpPerfLead" class="admin-textarea" rows="2"></textarea></div>
+              <div class="form-grid-2">
+                <div class="form-field"><label>Button Text</label><input id="hpPerfCta" class="admin-input" type="text" /></div>
+                <div class="form-field"><label>Button Link</label><input id="hpPerfHref" class="admin-input" type="text" /></div>
+              </div>
+
+              <div style="padding:12px; border:1px solid var(--hairline); border-radius:10px; display:grid; gap:8px; background:#fdfaf3;">
+                <strong style="font-size:0.82rem; color:var(--maroon);">Left Card</strong>
+                <div class="form-grid-2">
+                  <input id="hpTwo0Title" class="admin-input" type="text" placeholder="Title" />
+                  <input id="hpTwo0Tag" class="admin-input" type="text" placeholder="Tag" />
+                </div>
+                <input id="hpTwo0Desc" class="admin-input" type="text" placeholder="Short description" />
+                <div class="form-grid-2">
+                  <input id="hpTwo0Cta" class="admin-input" type="text" placeholder="CTA Text" />
+                  <input id="hpTwo0Href" class="admin-input" type="text" placeholder="Link" />
+                </div>
+                <div class="upload-row">
+                  <img id="hpTwo0Preview" class="prod-thumb" src="./assets/originals/bloom-veil.jpg" alt="Left card" />
+                  <input id="hpTwo0Img" class="admin-input" type="text" />
+                  <label class="upload-pill">Upload<input id="hpTwo0File" type="file" hidden accept="image/png,image/jpeg,image/webp" /></label>
+                </div>
+              </div>
+
+              <div style="padding:12px; border:1px solid var(--hairline); border-radius:10px; display:grid; gap:8px; background:#fdfaf3;">
+                <strong style="font-size:0.82rem; color:var(--maroon);">Right Card</strong>
+                <div class="form-grid-2">
+                  <input id="hpTwo1Title" class="admin-input" type="text" placeholder="Title" />
+                  <input id="hpTwo1Tag" class="admin-input" type="text" placeholder="Tag" />
+                </div>
+                <input id="hpTwo1Desc" class="admin-input" type="text" placeholder="Short description" />
+                <div class="form-grid-2">
+                  <input id="hpTwo1Cta" class="admin-input" type="text" placeholder="CTA Text" />
+                  <input id="hpTwo1Href" class="admin-input" type="text" placeholder="Link" />
+                </div>
+                <div class="upload-row">
+                  <img id="hpTwo1Preview" class="prod-thumb" src="./assets/originals/sunflower-hamper-large.jpg" alt="Right card" />
+                  <input id="hpTwo1Img" class="admin-input" type="text" />
+                  <label class="upload-pill">Upload<input id="hpTwo1File" type="file" hidden accept="image/png,image/jpeg,image/webp" /></label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-panel">
+            <h3>Featured Spotlight (Spidey / Campaign Box)</h3>
+            <div style="display:grid; gap:12px;">
+              <div class="form-grid-2">
+                <div class="form-field"><label>Kicker</label><input id="hpSpideyKicker" class="admin-input" type="text" /></div>
+                <div class="form-field"><label>Heading</label><input id="hpSpideyHeading" class="admin-input" type="text" /></div>
+              </div>
+              <div class="form-field"><label>Lead Description</label><textarea id="hpSpideyLead" class="admin-textarea" rows="2"></textarea></div>
+              <div class="form-field"><label>Corner Badge Text</label><input id="hpSpideyFloatTag" class="admin-input" type="text" /></div>
+              <div class="form-field"><label>4 Highlights (one per line)</label><textarea id="hpSpideyBullets" class="admin-textarea" rows="4"></textarea></div>
+              <div class="form-grid-2">
+                <div class="form-field"><label>Button 1 Text</label><input id="hpSpideyBtn1Text" class="admin-input" type="text" /></div>
+                <div class="form-field"><label>Button 1 Link</label><input id="hpSpideyBtn1Href" class="admin-input" type="text" /></div>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-field"><label>Button 2 Text</label><input id="hpSpideyBtn2Text" class="admin-input" type="text" /></div>
+                <div class="form-field"><label>Button 2 Link</label><input id="hpSpideyBtn2Href" class="admin-input" type="text" /></div>
+              </div>
+              <div class="form-field">
+                <label>Spotlight Feature Photo</label>
+                <div class="upload-row">
+                  <img id="hpSpideyPreview" class="prod-thumb" src="./assets/originals/spidey-story.jpg" alt="Spidey Feature" />
+                  <input id="hpSpideyImg" class="admin-input" type="text" />
+                  <label class="upload-pill">Upload<input id="hpSpideyFile" type="file" hidden accept="image/png,image/jpeg,image/webp" /></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card-grid">
+          <div class="admin-panel">
+            <h3>Arrivals, Gifting Guide &amp; Look Book Headings</h3>
+            <div style="display:grid; gap:12px;">
+              <div class="form-grid-2">
+                <div class="form-field"><label>Arrivals Kicker</label><input id="hpArrKicker" class="admin-input" type="text" /></div>
+                <div class="form-field"><label>Arrivals Heading</label><input id="hpArrHeading" class="admin-input" type="text" /></div>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-field"><label>Guide Kicker</label><input id="hpGuideKicker" class="admin-input" type="text" /></div>
+                <div class="form-field"><label>Guide Heading</label><input id="hpGuideHeading" class="admin-input" type="text" /></div>
+              </div>
+              <div class="form-field"><label>Guide Description</label><input id="hpGuideDesc" class="admin-input" type="text" /></div>
+              <div class="form-grid-2">
+                <div class="form-field"><label>Look Book Kicker</label><input id="hpLbKicker" class="admin-input" type="text" /></div>
+                <div class="form-field"><label>Look Book Heading</label><input id="hpLbHeading" class="admin-input" type="text" /></div>
+              </div>
+              <div class="form-field"><label>Look Book Description</label><textarea id="hpLbDesc" class="admin-textarea" rows="2"></textarea></div>
+            </div>
+          </div>
+
+          <div class="admin-panel">
+            <h3>Corporate &amp; Bulk Orders Copy</h3>
+            <div style="display:grid; gap:12px;">
+              <div class="form-field"><label>Kicker</label><input id="hpCorpKicker" class="admin-input" type="text" /></div>
+              <div class="form-field"><label>Heading</label><input id="hpCorpHeading" class="admin-input" type="text" /></div>
+              <div class="form-field"><label>Description</label><textarea id="hpCorpDesc" class="admin-textarea" rows="3"></textarea></div>
+              <div class="form-field"><label>WhatsApp CTA Button Text</label><input id="hpCorpCta" class="admin-input" type="text" /></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 4: GALLERY & REVIEWS -->
+      <div id="hpSubGallery" style="display:none;">
+        <div class="admin-panel" style="margin-bottom:20px;">
+          <h3>Who's Flexin' — 6 Social Rail Tiles</h3>
+          <div class="form-grid-2" style="margin-bottom:16px;">
+            <div class="form-field"><label>Kicker</label><input id="hpFlexKicker" class="admin-input" type="text" /></div>
+            <div class="form-field"><label>Heading</label><input id="hpFlexHeading" class="admin-input" type="text" /></div>
+          </div>
+          <div id="flexinEditorGrid" class="admin-card-grid"></div>
+        </div>
+
+        <div class="admin-panel">
+          <h3>Google Reviews Section</h3>
+          <div class="form-grid-3" style="margin-bottom:16px;">
+            <div class="form-field"><label>Kicker</label><input id="hpRevKicker" class="admin-input" type="text" /></div>
+            <div class="form-field"><label>Heading</label><input id="hpRevHeading" class="admin-input" type="text" /></div>
+            <div class="form-field"><label>Rating Score</label><input id="hpRevScore" class="admin-input" type="text" /></div>
+          </div>
+          <div id="reviewsEditorGrid" class="admin-card-grid"></div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 5: TICKERS & VISIBILITY -->
+      <div id="hpSubTickers" class="admin-card-grid" style="display:none;">
+        <div class="admin-panel">
+          <h3>Scrolling Ribbon Tickers (Across Homepage)</h3>
+          <div style="display:grid; gap:12px;">
+            <div class="form-field"><label>Ribbon 1 (Below Perfect Gifting)</label><input id="hpTicker0" class="admin-input" type="text" /></div>
+            <div class="form-field"><label>Ribbon 2 (Below Gifting Guide)</label><input id="hpTicker1" class="admin-input" type="text" /></div>
+            <div class="form-field"><label>Ribbon 3 (Below Look Book)</label><input id="hpTicker2" class="admin-input" type="text" /></div>
+            <div class="form-field"><label>Ribbon 4 (Above Who's Flexin')</label><input id="hpTicker3" class="admin-input" type="text" /></div>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <h3>Show / Hide Homepage Sections</h3>
+          <div id="visibilityTogglesList" style="display:grid; gap:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: SITE & POLICIES -->
+    <section id="tabSite" style="display:none;">
+      <div class="admin-toolbar">
+        <div>
+          <strong style="font-family:var(--serif); font-size:1.18rem; color:var(--maroon);">Full Site Identity, Checkout Rules &amp; Policies</strong>
+          <div style="font-size:0.82rem; color:var(--muted);">Changes apply site-wide across Header, Footer, Checkout, and Store Policies.</div>
+        </div>
+        <button id="saveSiteBtn" class="admin-btn-primary" type="button">Save Site &amp; Policies</button>
       </div>
 
       <div class="admin-card-grid" style="margin-bottom:20px;">
         <div class="admin-panel">
-          <h3>Hero Banner Slide</h3>
+          <h3>Brand, Header &amp; Footer</h3>
           <div style="display:grid; gap:12px;">
-            <div class="form-field">
-              <label for="hpSlideKey">Select Hero Slide</label>
-              <select id="hpSlideKey" class="admin-select">
-                <option value="festive">Slide 1 — Diwali Special</option>
-                <option value="spidey">Slide 2 — Spider-Man Hamper</option>
-                <option value="lucia">Slide 3 — Lucia Candles</option>
-              </select>
+            <div class="form-grid-2">
+              <div class="form-field"><label>Brand Name</label><input id="stBrandName" class="admin-input" type="text" /></div>
+              <div class="form-field"><label>Header Tagline</label><input id="stTagline" class="admin-input" type="text" /></div>
             </div>
             <div class="form-grid-2">
-              <div class="form-field">
-                <label for="hpSlideTag">Slide Tag</label>
-                <input id="hpSlideTag" class="admin-input" type="text" />
-              </div>
-              <div class="form-field">
-                <label for="hpSlideProd">Featured Chip Product</label>
-                <select id="hpSlideProd" class="admin-select"></select>
-              </div>
+              <div class="form-field"><label>Store Address</label><input id="stAddress" class="admin-input" type="text" /></div>
+              <div class="form-field"><label>Phone Display</label><input id="stPhone" class="admin-input" type="text" /></div>
             </div>
-            <div class="form-field">
-              <label for="hpSlideSubcopy">Hero Subtitle</label>
-              <textarea id="hpSlideSubcopy" class="admin-textarea" rows="2"></textarea>
-            </div>
+            <div class="form-field"><label>Instagram URL</label><input id="stInstagram" class="admin-input" type="text" /></div>
             <div class="form-grid-2">
-              <div class="form-field">
-                <label>Main Hero Photo</label>
-                <div style="display:flex; gap:10px; align-items:center;">
-                  <img id="hpMainPreview" class="prod-thumb" src="./assets/originals/ladoo-candle.jpg" alt="Hero main" />
-                  <div style="flex:1; display:grid; gap:6px;">
-                    <input id="hpMainImg" class="admin-input" type="text" />
-                    <input id="hpMainFile" type="file" accept="image/png,image/jpeg,image/webp" style="font-size:0.75rem;" />
-                  </div>
-                </div>
-              </div>
-              <div class="form-field">
-                <label>Floating Accent Photo</label>
-                <div style="display:flex; gap:10px; align-items:center;">
-                  <img id="hpFloatPreview" class="prod-thumb" src="./assets/originals/dreamy-daisy.jpg" alt="Hero float" />
-                  <div style="flex:1; display:grid; gap:6px;">
-                    <input id="hpFloatImg" class="admin-input" type="text" />
-                    <input id="hpFloatFile" type="file" accept="image/png,image/jpeg,image/webp" style="font-size:0.75rem;" />
-                  </div>
-                </div>
-              </div>
+              <div class="form-field"><label>Footer Giant Wordmark</label><input id="stWordmark" class="admin-input" type="text" /></div>
+              <div class="form-field"><label>Footer Copyright Line</label><input id="stCredit" class="admin-input" type="text" /></div>
             </div>
+            <div class="form-field"><label>Accepted Payment Strip</label><input id="stPayments" class="admin-input" type="text" /></div>
           </div>
         </div>
 
         <div class="admin-panel">
-          <h3>2-Up Cards &amp; Editorial Feature</h3>
-          <div style="display:grid; gap:14px;">
-            <div style="padding:12px; border:1px solid var(--hairline); border-radius:10px; display:grid; gap:10px;">
-              <strong style="font-size:0.82rem; color:var(--maroon);">Left Showcase Card</strong>
-              <div class="form-grid-2">
-                <input id="hpTwo0Title" class="admin-input" type="text" placeholder="Title" />
-                <input id="hpTwo0Tag" class="admin-input" type="text" placeholder="Tag" />
-              </div>
-              <div style="display:flex; gap:10px; align-items:center;">
-                <img id="hpTwo0Preview" class="prod-thumb" src="./assets/originals/bloom-veil.jpg" alt="Left card" />
-                <input id="hpTwo0Img" class="admin-input" type="text" style="flex:1;" />
-                <input id="hpTwo0File" type="file" accept="image/png,image/jpeg,image/webp" style="font-size:0.74rem; max-width:170px;" />
-              </div>
-            </div>
-
-            <div style="padding:12px; border:1px solid var(--hairline); border-radius:10px; display:grid; gap:10px;">
-              <strong style="font-size:0.82rem; color:var(--maroon);">Right Showcase Card</strong>
-              <div class="form-grid-2">
-                <input id="hpTwo1Title" class="admin-input" type="text" placeholder="Title" />
-                <input id="hpTwo1Tag" class="admin-input" type="text" placeholder="Tag" />
-              </div>
-              <div style="display:flex; gap:10px; align-items:center;">
-                <img id="hpTwo1Preview" class="prod-thumb" src="./assets/originals/sunflower-hamper-large.jpg" alt="Right card" />
-                <input id="hpTwo1Img" class="admin-input" type="text" style="flex:1;" />
-                <input id="hpTwo1File" type="file" accept="image/png,image/jpeg,image/webp" style="font-size:0.74rem; max-width:170px;" />
-              </div>
-            </div>
-
-            <div style="padding:12px; border:1px solid var(--hairline); border-radius:10px; display:flex; gap:10px; align-items:center;">
-              <img id="hpSpideyPreview" class="prod-thumb" src="./assets/originals/spidey-story.jpg" alt="Spidey Feature" />
-              <div style="flex:1; display:grid; gap:6px;">
-                <label style="font-size:0.78rem; font-weight:700; color:var(--maroon);">Spidey Editorial Photo</label>
-                <input id="hpSpideyImg" class="admin-input" type="text" />
-              </div>
-              <input id="hpSpideyFile" type="file" accept="image/png,image/jpeg,image/webp" style="font-size:0.74rem; max-width:170px;" />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="admin-panel">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
-          <div>
-            <h3 style="margin-bottom:4px;">360&deg; Spinning Collection (6 Orbit Cards)</h3>
-            <span style="font-size:0.82rem; color:var(--muted);">Customize the 6 photos, captions, and spin behaviour in the maroon 3D orbit section.</span>
-          </div>
-          <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
-            <label style="display:flex; align-items:center; gap:6px; font-size:0.84rem; font-weight:600; cursor:pointer;">
-              <input id="hpOrbitAutoSpin" type="checkbox" checked /> Auto-Spin 360&deg;
+          <h3>Checkout &amp; Policies</h3>
+          <div style="display:grid; gap:12px;">
+            <label class="vis-row">
+              <span>Allow Cash on Delivery (COD) for Standard Items</span>
+              <input id="stCodEnabled" type="checkbox" checked style="width:18px; height:18px; accent-color:var(--maroon);" />
             </label>
-            <select id="hpOrbitSpeed" class="admin-select">
-              <option value="0.0006">Slow Spin</option>
-              <option value="0.0012" selected>Gentle Default</option>
-              <option value="0.0022">Lively Spin</option>
-            </select>
+            <div class="form-field">
+              <label>Gift Wrapping Options (comma separated)</label>
+              <input id="stWrapOptions" class="admin-input" type="text" placeholder="Maroon Wax Seal, Gold Foil Tag, Satin Ribbon Wrap" />
+            </div>
+            <div class="form-field"><label>Payment &amp; Shipping Terms</label><textarea id="stTermsBody" class="admin-textarea" rows="3"></textarea></div>
+            <div class="form-field"><label>Return &amp; Damage Policy</label><textarea id="stReturnsBody" class="admin-textarea" rows="3"></textarea></div>
+            <div class="form-field"><label>Privacy Policy</label><textarea id="stPrivacyBody" class="admin-textarea" rows="2"></textarea></div>
           </div>
         </div>
-        <div id="orbitCardsEditorGrid" class="admin-card-grid"></div>
       </div>
     </section>
 

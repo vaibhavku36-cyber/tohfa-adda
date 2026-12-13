@@ -203,6 +203,7 @@ export const COUPONS = {
 };
 
 export const HOMEPAGE_CONFIG = {};
+export const SITE_CONFIG = {};
 
 export function escHtml(str) {
   return String(str ?? '')
@@ -224,6 +225,41 @@ export function syncAnnouncementBar() {
   if (!parts.length) return;
   const chunk = parts.map((p) => `<span>${escHtml(p)}</span>`).join('<span class="sep">/</span>');
   track.innerHTML = `${chunk}<span class="sep">/</span>${chunk}`;
+}
+
+export function syncSiteChrome() {
+  const s = SITE_CONFIG;
+  if (!s || !Object.keys(s).length) return;
+  if (s.brandName) {
+    document.querySelectorAll('.brand-wording strong').forEach((el) => (el.textContent = s.brandName));
+    document.querySelectorAll('.footer-about h3').forEach((el) => (el.textContent = s.brandName));
+  }
+  if (s.brandTagline) {
+    document.querySelectorAll('.site-header .brand-wording small').forEach((el) => {
+      if (el.textContent !== 'Studio Admin' && el.textContent !== 'Store Policies') el.textContent = s.brandTagline;
+    });
+  }
+  if (s.footerWordmark) {
+    document.querySelectorAll('.footer-wordmark').forEach((el) => (el.textContent = s.footerWordmark));
+  }
+  const footerMeta = document.querySelectorAll('.footer-meta span');
+  if (footerMeta.length >= 2) {
+    if (s.footerCredit) footerMeta[0].textContent = s.footerCredit;
+    if (s.footerPayments) footerMeta[1].textContent = s.footerPayments;
+  }
+  if (s.addressLine) {
+    const p1 = document.querySelector('.footer-about p');
+    if (p1 && p1.querySelector('a') === null) p1.textContent = s.addressLine;
+  }
+  if (s.phoneDisplay) {
+    document.querySelectorAll('.footer-about a[href^="tel:"]').forEach((a) => {
+      a.textContent = s.phoneDisplay;
+      a.href = `tel:${s.phoneDisplay.replace(/[^\d+]/g, '')}`;
+    });
+  }
+  if (s.instagramUrl) {
+    document.querySelectorAll('.footer-links a[href*="instagram.com"]').forEach((a) => (a.href = s.instagramUrl));
+  }
 }
 
 export function loadStoreData(force = false) {
@@ -249,10 +285,15 @@ export function loadStoreData(force = false) {
         Object.keys(HOMEPAGE_CONFIG).forEach((k) => delete HOMEPAGE_CONFIG[k]);
         Object.assign(HOMEPAGE_CONFIG, data.homepage);
       }
+      if (data.site && typeof data.site === 'object') {
+        Object.keys(SITE_CONFIG).forEach((k) => delete SITE_CONFIG[k]);
+        Object.assign(SITE_CONFIG, data.site);
+        syncSiteChrome();
+      }
       window.dispatchEvent(new CustomEvent('tohfa:store-hydrated'));
-      return { PRODUCTS, STORE_CONFIG, COUPONS, HOMEPAGE_CONFIG };
+      return { PRODUCTS, STORE_CONFIG, COUPONS, HOMEPAGE_CONFIG, SITE_CONFIG };
     })
-    .catch(() => ({ PRODUCTS, STORE_CONFIG, COUPONS, HOMEPAGE_CONFIG }));
+    .catch(() => ({ PRODUCTS, STORE_CONFIG, COUPONS, HOMEPAGE_CONFIG, SITE_CONFIG }));
   return _bootstrapPromise;
 }
 

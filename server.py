@@ -310,6 +310,105 @@ SEED_HOMEPAGE = {
         },
     ],
     "spideyFeatureImg": "./assets/originals/spidey-story.jpg",
+    "heroRating": "5.0 ★ Google Rated · 1,000+ Orders",
+    "perfectIntro": {
+        "kicker": "Your One-Stop Gifting Point",
+        "heading": "Perfect Gifting",
+        "lead": "With our exclusive range of gifts, hampers, and scented candles collection—handcrafted in Varanasi to make every unboxing unforgettable.",
+        "ctaText": "Find the Perfect Gift",
+        "ctaHref": "./catalog.html",
+    },
+    "orbitHeader": {
+        "kicker": "Signature Showcase",
+        "heading": "Explore Our Craft in 360°",
+        "sub": "Rotate the showcase or select any creation below to view full details and custom options.",
+    },
+    "arrivalsHeader": {
+        "kicker": "Featured Bestsellers",
+        "heading": "New Arrivals",
+        "ctaText": "View All →",
+    },
+    "guideHeader": {
+        "kicker": "The Gifting Guide",
+        "heading": "Choose their vibe.",
+        "desc": "Select an occasion to reveal our recommended gift—crafted in small batches in Varanasi.",
+    },
+    "spideyFeature": {
+        "kicker": "Limited Collector Feature",
+        "heading": "Spidey Special",
+        "lead": "Celebrating Spider-Man fandom with a hand-curated hamper built from scratch—combining cozy artisanal craft with playful superhero merch.",
+        "floatTag": "Inside: 7+ Fan Collectibles",
+        "bullets": [
+            "Daily Wishes Spider-Man Birthday Issue",
+            "Custom Character Desk Calendar & Keychain",
+            "Hand-Poured Marbled Jar Candle + Crochet Tulip Bouquet",
+            "Bella Vita Fragrance + KitKat Pops & Custom Note",
+        ],
+        "btn1Text": "View Small Hamper (₹999)",
+        "btn1Href": "./product.html?id=spidey-small",
+        "btn2Text": "View Large Hamper (₹1,499)",
+        "btn2Href": "./product.html?id=spidey-large",
+        "img": "./assets/originals/spidey-story.jpg",
+    },
+    "lookbookHeader": {
+        "kicker": "Look Book • Custom Magazine",
+        "heading": "Personalise your very own glossy magazine.",
+        "desc": "Switch between our original Vogue Raksha Bandhan issue, Daily Wishes Spider-Man edition, or Customised Spidey Card, and preview your custom cover line live.",
+    },
+    "corporate": {
+        "kicker": "Gifting Partner • @thevetoconclave",
+        "heading": "Corporate, Conclave & Wedding Bulk Orders",
+        "desc": "From university conclaves to festive corporate hampers and wedding favours, we craft 15 to 500+ custom-labelled candles and gift boxes dispatched straight from Varanasi.",
+        "ctaText": "Get Bulk Quote on WhatsApp",
+    },
+    "flexin": {
+        "kicker": "@tohfa.adda • 1,000+ Orders Delivered",
+        "heading": "Who's Flexin'",
+        "cards": [
+            {"caption": "Laddoo Candles", "href": "./product.html?id=ladoo-candle", "img": "./assets/originals/ladoo-candle.jpg"},
+            {"caption": "Dreamy Daisy", "href": "./product.html?id=dreamy-daisy", "img": "./assets/originals/dreamy-daisy.jpg"},
+            {"caption": "Spidey Special", "href": "./product.html?id=spidey-large", "img": "./assets/originals/spidey-story.jpg"},
+            {"caption": "Dessert Jars", "href": "./product.html?id=strawberry-jam", "img": "./assets/originals/strawberry-jam-candle.jpg"},
+            {"caption": "Masala Chai", "href": "./product.html?id=masala-chai", "img": "./assets/originals/masala-chai.jpg"},
+            {"caption": "Crochet Blooms", "href": "./product.html?id=spidey-crochet", "img": "./assets/originals/spidey-tulip-crochet.jpg"},
+        ],
+    },
+    "reviewsSection": {
+        "kicker": "5.0 Rating from Verified Buyers",
+        "heading": "Our Google Reviews",
+        "score": "5.0",
+        "scoreLabel": "★★★★★ Google Verified",
+        "items": [
+            {"quote": "\"Candle itna accha ki mujhe ab uski aadat ho gaii hai — the fragrance feels so soothing every evening.\"", "author": "Tkg Kumar", "meta": "11 Sept 2026 • Google"},
+            {"quote": "\"Great place for gifts, they provide what they mentioned and everything is high quality and thoughtfully packed.\"", "author": "Gagan Prakash", "meta": "06 Sept 2026 • Google"},
+            {"quote": "\"Good work! Ordered custom candles and gift hampers—super helpful support and on-time delivery.\"", "author": "Gaurav Arts", "meta": "11 Sept 2026 • Google"},
+        ],
+    },
+    "tickers": [
+        "NEW ANNOUNCEMENT — SPIDER-MAN HAMPER IS LIVE NOW!",
+        "SPECIAL CUSTOMISED GIFTS SO THAT YOU MAKE THEM FEEL SPECIAL!",
+        "BEAUTIFUL CUSTOMISED MAGAZINE FOR YOUR SPECIAL ONE!",
+        "TOHFA ADDA — YOUR ONE-STOP GIFTING POINT!",
+    ],
+    "floatingDrop": {
+        "visible": True,
+        "label": "Featured Drop",
+        "title": "Ladoo Candle • ₹119",
+        "img": "./assets/originals/ladoo-candle.jpg",
+        "href": "./product.html?id=ladoo-candle",
+    },
+    "visibility": {
+        "perfectGifting": True,
+        "orbitGallery": True,
+        "newArrivals": True,
+        "giftingGuide": True,
+        "spideySpecial": True,
+        "lookbook": True,
+        "corporate": True,
+        "whosFlexin": True,
+        "reviews": True,
+        "floatingDrop": True,
+    },
     "orbitItems": [
         {"id": "ladoo-candle", "pillLabel": "Ladoo Candle", "title": "Ladoo Candle", "tag": "Bestseller • ₹119", "img": "./assets/originals/ladoo-candle.jpg"},
         {"id": "spidey-small", "pillLabel": "Spidey Hamper", "title": "Spidey Special Hamper", "tag": "Collector • ₹999", "img": "./assets/originals/spidey-story.jpg"},
@@ -320,6 +419,27 @@ SEED_HOMEPAGE = {
     ],
     "orbitAutoSpin": True,
     "orbitSpinSpeed": 0.0012,
+}
+
+SEED_SITE = {
+    "brandName": "Tohfa Adda",
+    "brandTagline": "Your One-Stop Gifting Point",
+    "addressLine": "Varanasi, Uttar Pradesh — 221005",
+    "phoneDisplay": "+91 9214090729",
+    "instagramUrl": "https://www.instagram.com/tohfa.adda?igsh=dGVicjN0eThpZzM4",
+    "footerWordmark": "TOHFA ADDA",
+    "footerCredit": "© 2026 Tohfa Adda • Handcrafted in Varanasi",
+    "footerPayments": "We Accept: UPI • GPay • BHIM • VISA • Mastercard • NetBanking",
+    "codEnabled": True,
+    "wrapOptions": ["Maroon Wax Seal", "Gold Foil Tag", "Satin Ribbon Wrap"],
+    "policies": {
+        "termsTitle": "Payment & Shipping Terms",
+        "termsBody": "Online Prepaid & COD Policy: Cash on Delivery (COD) is available on standard scented candles, crochet bouquets, and non-custom hampers. Personalised Magazines, Custom Cards, and custom-note gifts require Online Prepaid payment (UPI, GPay, Cards, or NetBanking).\n\nShipping: Enjoy free pan-India shipping on orders above ₹599 (₹49 flat shipping below ₹599). Orders dispatch from Varanasi (221005) within 24–48 hours (custom magazines ship after digital proof approval).",
+        "returnsTitle": "Return & Damage Policy",
+        "returnsBody": "Because candles and custom magazines are handcrafted to order, we accept replacements or refunds for items damaged in transit when an unboxing video is shared within 24 hours of delivery on WhatsApp (+91 9214090729).",
+        "privacyTitle": "Privacy Policy",
+        "privacyBody": "Tohfa Adda collects your shipping address, phone number, and custom magazine photos solely to craft and deliver your order. Customer photographs submitted for personalised magazines are deleted after printing and dispatch and are never shared with third parties.",
+    },
 }
 
 DB_LOCK = threading.Lock()
@@ -535,16 +655,38 @@ def get_settings_dict() -> dict:
     }
 
 
+def deep_merge_defaults(base: dict, override: dict) -> dict:
+    out = json.loads(json.dumps(base))
+    for k, v in (override or {}).items():
+        if isinstance(v, dict) and isinstance(out.get(k), dict):
+            out[k] = deep_merge_defaults(out[k], v)
+        else:
+            out[k] = v
+    return out
+
+
 def get_homepage_dict() -> dict:
     row = CONN.execute("SELECT value FROM store_settings WHERE key = 'homepage_config'").fetchone()
     if row:
         try:
             data = json.loads(row["value"])
             if isinstance(data, dict):
-                return data
+                return deep_merge_defaults(SEED_HOMEPAGE, data)
         except Exception:
             pass
     return json.loads(json.dumps(SEED_HOMEPAGE))
+
+
+def get_site_dict() -> dict:
+    row = CONN.execute("SELECT value FROM store_settings WHERE key = 'site_config'").fetchone()
+    if row:
+        try:
+            data = json.loads(row["value"])
+            if isinstance(data, dict):
+                return deep_merge_defaults(SEED_SITE, data)
+        except Exception:
+            pass
+    return json.loads(json.dumps(SEED_SITE))
 
 
 def get_coupons_dict(active_only: bool = True) -> dict:
@@ -751,7 +893,8 @@ class TohfaHandler(SimpleHTTPRequestHandler):
                 coupons = get_coupons_dict(active_only=True)
                 settings = get_settings_dict()
                 homepage = get_homepage_dict()
-            return self.send_json(200, {"products": products, "coupons": coupons, "settings": settings, "homepage": homepage})
+                site = get_site_dict()
+            return self.send_json(200, {"products": products, "coupons": coupons, "settings": settings, "homepage": homepage, "site": site})
 
         if path == "/api/admin/me":
             email = self.get_admin_email()
@@ -770,6 +913,7 @@ class TohfaHandler(SimpleHTTPRequestHandler):
                 coupons = get_coupons_dict(active_only=False)
                 settings = get_settings_dict()
                 homepage = get_homepage_dict()
+                site = get_site_dict()
 
             orders = []
             revenue = 0
@@ -822,6 +966,7 @@ class TohfaHandler(SimpleHTTPRequestHandler):
                     "coupons": list(coupons.values()),
                     "settings": settings,
                     "homepage": homepage,
+                    "site": site,
                 },
             )
 
@@ -884,6 +1029,9 @@ class TohfaHandler(SimpleHTTPRequestHandler):
                 return self.send_json(400, {"error": "Invalid payment method."})
 
             with DB_LOCK:
+                site = get_site_dict()
+                if pay_mode == "cod" and not site.get("codEnabled", True):
+                    return self.send_json(400, {"error": "Cash on Delivery is currently disabled."})
                 clean_items, subtotal, discount, shipping, total, has_custom, err = compute_authoritative_order(items, coupon_code)
                 if err:
                     return self.send_json(400, {"error": err})
@@ -1214,16 +1362,35 @@ class TohfaHandler(SimpleHTTPRequestHandler):
 
         if path == "/api/admin/homepage":
             with DB_LOCK:
-                current = get_homepage_dict()
-                for k in ("heroSlides", "twoUpCards", "spideyFeatureImg", "orbitItems", "orbitAutoSpin", "orbitSpinSpeed"):
-                    if k in body:
-                        current[k] = body[k]
+                if body.get("reset") is True:
+                    current = json.loads(json.dumps(SEED_HOMEPAGE))
+                else:
+                    current = get_homepage_dict()
+                    for k in SEED_HOMEPAGE.keys():
+                        if k in body:
+                            current[k] = body[k]
                 CONN.execute(
                     "INSERT OR REPLACE INTO store_settings (key, value) VALUES ('homepage_config', ?)",
                     (json.dumps(current, ensure_ascii=False),),
                 )
                 CONN.commit()
             return self.send_json(200, {"homepage": current})
+
+        if path == "/api/admin/site":
+            with DB_LOCK:
+                if body.get("reset") is True:
+                    current = json.loads(json.dumps(SEED_SITE))
+                else:
+                    current = get_site_dict()
+                    for k in SEED_SITE.keys():
+                        if k in body:
+                            current[k] = body[k]
+                CONN.execute(
+                    "INSERT OR REPLACE INTO store_settings (key, value) VALUES ('site_config', ?)",
+                    (json.dumps(current, ensure_ascii=False),),
+                )
+                CONN.commit()
+            return self.send_json(200, {"site": current})
 
         return self.send_json(404, {"error": "API endpoint not found."})
 

@@ -31,20 +31,41 @@
     <h1 class="section-heading" style="margin: 14px 0 28px;">Store, Return &amp; Privacy Policies</h1>
 
     <section class="policy-card" id="terms">
-      <h2>Payment &amp; Shipping Terms</h2>
-      <p><strong>Online Prepaid &amp; COD Policy:</strong> Cash on Delivery (COD) is available on standard scented candles, crochet bouquets, and non-custom hampers. <strong>Personalised Magazines, Custom Cards, and custom-note gifts require Online Prepaid payment</strong> (UPI, GPay, Cards, or NetBanking).</p>
-      <p><strong>Shipping:</strong> Enjoy free pan-India shipping on orders above ₹599 (₹49 flat shipping below ₹599). Orders dispatch from Varanasi (221005) within 24–48 hours (custom magazines ship after digital proof approval).</p>
+      <h2 id="polTermsTitle">Payment &amp; Shipping Terms</h2>
+      <div id="polTermsBody">
+        <p><strong>Online Prepaid &amp; COD Policy:</strong> Cash on Delivery (COD) is available on standard scented candles, crochet bouquets, and non-custom hampers. <strong>Personalised Magazines, Custom Cards, and custom-note gifts require Online Prepaid payment</strong> (UPI, GPay, Cards, or NetBanking).</p>
+        <p><strong>Shipping:</strong> Enjoy free pan-India shipping on orders above ₹599 (₹49 flat shipping below ₹599). Orders dispatch from Varanasi (221005) within 24–48 hours (custom magazines ship after digital proof approval).</p>
+      </div>
     </section>
 
     <section class="policy-card" id="returns">
-      <h2>Return &amp; Damage Policy</h2>
-      <p>Because candles and custom magazines are handcrafted to order, we accept replacements or refunds for items damaged in transit when an unboxing video is shared within 24 hours of delivery on WhatsApp (+91 9214090729).</p>
+      <h2 id="polReturnsTitle">Return &amp; Damage Policy</h2>
+      <div id="polReturnsBody">
+        <p>Because candles and custom magazines are handcrafted to order, we accept replacements or refunds for items damaged in transit when an unboxing video is shared within 24 hours of delivery on WhatsApp (+91 9214090729).</p>
+      </div>
     </section>
 
     <section class="policy-card" id="privacy">
-      <h2>Privacy Policy</h2>
-      <p>Tohfa Adda collects your shipping address, phone number, and custom magazine photos solely to craft and deliver your order. Customer photographs submitted for personalised magazines are deleted after printing and dispatch and are never shared with third parties.</p>
+      <h2 id="polPrivacyTitle">Privacy Policy</h2>
+      <div id="polPrivacyBody">
+        <p>Tohfa Adda collects your shipping address, phone number, and custom magazine photos solely to craft and deliver your order. Customer photographs submitted for personalised magazines are deleted after printing and dispatch and are never shared with third parties.</p>
+      </div>
     </section>
   </main>
+
+  <script type="module">
+    import { SITE_CONFIG, loadStoreData, escHtml } from './store-data.js';
+    loadStoreData().then(() => {
+      const p = SITE_CONFIG.policies;
+      if (!p) return;
+      const toParas = (txt) => String(txt || '').split(/\n\n+/).map((s) => `<p>${escHtml(s)}</p>`).join('');
+      if (p.termsTitle) document.getElementById('polTermsTitle').textContent = p.termsTitle;
+      if (p.termsBody) document.getElementById('polTermsBody').innerHTML = toParas(p.termsBody);
+      if (p.returnsTitle) document.getElementById('polReturnsTitle').textContent = p.returnsTitle;
+      if (p.returnsBody) document.getElementById('polReturnsBody').innerHTML = toParas(p.returnsBody);
+      if (p.privacyTitle) document.getElementById('polPrivacyTitle').textContent = p.privacyTitle;
+      if (p.privacyBody) document.getElementById('polPrivacyBody').innerHTML = toParas(p.privacyBody);
+    });
+  </script>
 </body>
 </html>

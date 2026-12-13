@@ -1,4 +1,4 @@
-import { PRODUCTS, HOMEPAGE_CONFIG, initSharedChrome, buildProductCardHTML, attachReactiveTilt, loadStoreData } from './store-data.js';
+import { PRODUCTS, HOMEPAGE_CONFIG, initSharedChrome, buildProductCardHTML, attachReactiveTilt, loadStoreData, escHtml } from './store-data.js';
 
 const { addToBag } = initSharedChrome();
 
@@ -104,8 +104,16 @@ document.querySelectorAll('.drop-tab').forEach((btn) => {
 });
 
 function hydrateHomepageVisuals() {
-  if (HOMEPAGE_CONFIG.heroSlides) {
-    for (const [k, v] of Object.entries(HOMEPAGE_CONFIG.heroSlides)) {
+  const cfg = HOMEPAGE_CONFIG;
+  if (!cfg || !Object.keys(cfg).length) return;
+
+  if (cfg.heroRating) {
+    const r = document.getElementById('heroRatingPill');
+    if (r) r.textContent = cfg.heroRating;
+  }
+
+  if (cfg.heroSlides) {
+    for (const [k, v] of Object.entries(cfg.heroSlides)) {
       if (DROPS[k]) Object.assign(DROPS[k], v);
     }
     document.querySelectorAll('.drop-tab').forEach((btn) => {
@@ -114,8 +122,22 @@ function hydrateHomepageVisuals() {
     });
     applyDropSlide(activeDropKey, false);
   }
-  if (Array.isArray(HOMEPAGE_CONFIG.twoUpCards) && HOMEPAGE_CONFIG.twoUpCards.length >= 2) {
-    const [c0, c1] = HOMEPAGE_CONFIG.twoUpCards;
+
+  if (cfg.perfectIntro) {
+    const p = cfg.perfectIntro;
+    const set = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
+    set('perfKicker', p.kicker);
+    set('perfHeading', p.heading);
+    set('perfLead', p.lead);
+    const cta = document.getElementById('perfCta');
+    if (cta) {
+      if (p.ctaText) cta.textContent = p.ctaText;
+      if (p.ctaHref) cta.href = p.ctaHref;
+    }
+  }
+
+  if (Array.isArray(cfg.twoUpCards) && cfg.twoUpCards.length >= 2) {
+    const [c0, c1] = cfg.twoUpCards;
     if (c0) {
       document.getElementById('twoUpLeftImg').src = c0.img;
       document.getElementById('twoUpLeftTag').textContent = c0.tag;
@@ -133,9 +155,139 @@ function hydrateHomepageVisuals() {
       document.getElementById('twoUpRightLink').href = c1.href;
     }
   }
-  if (HOMEPAGE_CONFIG.spideyFeatureImg) {
+
+  if (cfg.orbitHeader) {
+    const o = cfg.orbitHeader;
+    if (o.kicker) document.getElementById('orbitKicker').textContent = o.kicker;
+    if (o.heading) document.getElementById('orbitHeading').textContent = o.heading;
+    if (o.sub) document.getElementById('orbitSub').textContent = o.sub;
+  }
+
+  if (cfg.arrivalsHeader) {
+    if (cfg.arrivalsHeader.kicker) document.getElementById('arrivalsKicker').textContent = cfg.arrivalsHeader.kicker;
+    if (cfg.arrivalsHeader.heading) document.getElementById('arrivalsHeading').textContent = cfg.arrivalsHeader.heading;
+  }
+
+  if (cfg.guideHeader) {
+    if (cfg.guideHeader.kicker) document.getElementById('guideHeadKicker').textContent = cfg.guideHeader.kicker;
+    if (cfg.guideHeader.heading) document.getElementById('guideHeadTitle').textContent = cfg.guideHeader.heading;
+    if (cfg.guideHeader.desc) document.getElementById('guideHeadDesc').textContent = cfg.guideHeader.desc;
+  }
+
+  if (cfg.spideyFeature) {
+    const sf = cfg.spideyFeature;
+    if (sf.kicker) document.getElementById('spideyKicker').textContent = sf.kicker;
+    if (sf.heading) document.getElementById('spideyHeading').textContent = sf.heading;
+    if (sf.lead) document.getElementById('spideyLead').textContent = sf.lead;
+    if (sf.floatTag) document.getElementById('spideyFloatTag').textContent = sf.floatTag;
+    if (Array.isArray(sf.bullets) && sf.bullets.length) {
+      document.getElementById('spideyBullets').innerHTML = sf.bullets.map((b) => `<li>${escHtml(b)}</li>`).join('');
+    }
+    const b1 = document.getElementById('spideyBtn1');
+    const b2 = document.getElementById('spideyBtn2');
+    if (b1) { if (sf.btn1Text) b1.textContent = sf.btn1Text; if (sf.btn1Href) b1.href = sf.btn1Href; }
+    if (b2) { if (sf.btn2Text) b2.textContent = sf.btn2Text; if (sf.btn2Href) b2.href = sf.btn2Href; }
+    if (sf.img) document.getElementById('spideyFeatureImg').src = sf.img;
+  } else if (cfg.spideyFeatureImg) {
     const spImg = document.getElementById('spideyFeatureImg');
-    if (spImg) spImg.src = HOMEPAGE_CONFIG.spideyFeatureImg;
+    if (spImg) spImg.src = cfg.spideyFeatureImg;
+  }
+
+  if (cfg.lookbookHeader) {
+    if (cfg.lookbookHeader.kicker) document.getElementById('lbKicker').textContent = cfg.lookbookHeader.kicker;
+    if (cfg.lookbookHeader.heading) document.getElementById('lbHeading').textContent = cfg.lookbookHeader.heading;
+    if (cfg.lookbookHeader.desc) document.getElementById('lbDesc').textContent = cfg.lookbookHeader.desc;
+  }
+
+  if (cfg.corporate) {
+    if (cfg.corporate.kicker) document.getElementById('corpKicker').textContent = cfg.corporate.kicker;
+    if (cfg.corporate.heading) document.getElementById('corpHeading').textContent = cfg.corporate.heading;
+    if (cfg.corporate.desc) document.getElementById('corpDesc').textContent = cfg.corporate.desc;
+    if (cfg.corporate.ctaText) document.getElementById('corpCta').textContent = cfg.corporate.ctaText;
+  }
+
+  if (cfg.flexin) {
+    if (cfg.flexin.kicker) document.getElementById('flexKicker').textContent = cfg.flexin.kicker;
+    if (cfg.flexin.heading) document.getElementById('flexHeading').textContent = cfg.flexin.heading;
+    if (Array.isArray(cfg.flexin.cards) && cfg.flexin.cards.length) {
+      const rail = document.getElementById('flexinRail');
+      if (rail) {
+        rail.innerHTML = cfg.flexin.cards
+          .map(
+            (fc) => `
+          <a class="flexin-card tilt-3d-subtle" href="${escHtml(fc.href || './catalog.html')}">
+            <img src="${escHtml(fc.img)}" alt="${escHtml(fc.caption)}" />
+            <span class="tile-caption">${escHtml(fc.caption)}</span>
+          </a>
+        `
+          )
+          .join('');
+        rail.querySelectorAll('.tilt-3d-subtle').forEach((el) => attachReactiveTilt(el, 7));
+      }
+    }
+  }
+
+  if (cfg.reviewsSection) {
+    const rs = cfg.reviewsSection;
+    if (rs.kicker) document.getElementById('revKicker').textContent = rs.kicker;
+    if (rs.heading) document.getElementById('revHeading').textContent = rs.heading;
+    if (rs.score) document.getElementById('revScore').textContent = rs.score;
+    if (rs.scoreLabel) document.getElementById('revScoreLabel').textContent = rs.scoreLabel;
+    if (Array.isArray(rs.items) && rs.items.length) {
+      const row = document.getElementById('reviewsRow');
+      if (row) {
+        row.innerHTML = rs.items
+          .map(
+            (r) => `
+          <article class="google-review">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>${escHtml(r.quote)}</p>
+            <div class="reviewer"><strong>${escHtml(r.author)}</strong><span>${escHtml(r.meta)}</span></div>
+          </article>
+        `
+          )
+          .join('');
+      }
+    }
+  }
+
+  if (Array.isArray(cfg.tickers)) {
+    cfg.tickers.forEach((txt, i) => {
+      const t = document.getElementById(`tickerTrack${i}`);
+      if (t && txt) {
+        const s = escHtml(txt);
+        t.innerHTML = `<span>${s}</span><span>&bull;</span><span>${s}</span><span>&bull;</span><span>${s}</span>`;
+      }
+    });
+  }
+
+  if (cfg.floatingDrop) {
+    const fd = cfg.floatingDrop;
+    if (fd.img) document.getElementById('fqdImg').src = fd.img;
+    if (fd.label) document.getElementById('fqdLabel').textContent = fd.label;
+    if (fd.title) document.getElementById('fqdTitle').textContent = fd.title;
+    if (fd.href) document.getElementById('fqdBuyLink').href = fd.href;
+  }
+
+  if (cfg.visibility) {
+    const map = {
+      perfectGifting: 'perfect-gifting',
+      orbitGallery: 'orbit-gallery',
+      newArrivals: 'new-arrivals',
+      giftingGuide: 'gifting-guide',
+      spideySpecial: 'spidey-special',
+      lookbook: 'lookbook',
+      corporate: 'corporate',
+      whosFlexin: 'whos-flexin',
+      reviews: 'reviews',
+      floatingDrop: 'floatingQuickDrop'
+    };
+    Object.entries(map).forEach(([k, id]) => {
+      const el = document.getElementById(id);
+      if (el && typeof cfg.visibility[k] === 'boolean') {
+        el.style.display = cfg.visibility[k] ? '' : 'none';
+      }
+    });
   }
 }
 

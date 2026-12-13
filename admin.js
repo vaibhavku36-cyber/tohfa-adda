@@ -53,6 +53,7 @@ async function loadOverview() {
   renderOrders();
   renderProducts();
   renderHomepageEditor();
+  renderSiteEditor();
   renderCoupons();
   renderSettings();
 }
@@ -374,7 +375,10 @@ function syncHeroFieldsFromSlide() {
   const s = hpDraft.heroSlides[key];
   if (!s) return;
   document.getElementById('hpSlideTag').value = s.tag || '';
+  document.getElementById('hpSlideHeadline').value = s.headline || '';
   document.getElementById('hpSlideSubcopy').value = s.subcopy || '';
+  document.getElementById('hpSlideCta').value = s.cta || '';
+  document.getElementById('hpSlideCtaHref').value = s.ctaHref || './catalog.html';
   document.getElementById('hpMainImg').value = s.mainImg || '';
   document.getElementById('hpMainPreview').src = s.mainImg || './assets/originals/ladoo-candle.jpg';
   document.getElementById('hpFloatImg').value = s.floatImg || '';
@@ -386,6 +390,10 @@ function renderHomepageEditor() {
   if (!overview.homepage) return;
   hpDraft = JSON.parse(JSON.stringify(overview.homepage));
   const prods = overview.products || [];
+
+  // 1. Hero Slides & Quick Drop
+  document.getElementById('hpHeroRating').value = hpDraft.heroRating || '';
+  document.getElementById('hpHeroRating').oninput = (e) => (hpDraft.heroRating = e.target.value);
 
   const slideProdSel = document.getElementById('hpSlideProd');
   slideProdSel.innerHTML = prods
@@ -400,7 +408,10 @@ function renderHomepageEditor() {
     if (hpDraft.heroSlides?.[k]) fn(hpDraft.heroSlides[k]);
   };
   document.getElementById('hpSlideTag').oninput = (e) => updateCurrentSlide((s) => (s.tag = e.target.value));
+  document.getElementById('hpSlideHeadline').oninput = (e) => updateCurrentSlide((s) => (s.headline = e.target.value));
   document.getElementById('hpSlideSubcopy').oninput = (e) => updateCurrentSlide((s) => (s.subcopy = e.target.value));
+  document.getElementById('hpSlideCta').oninput = (e) => updateCurrentSlide((s) => (s.cta = e.target.value));
+  document.getElementById('hpSlideCtaHref').oninput = (e) => updateCurrentSlide((s) => (s.ctaHref = e.target.value));
   slideProdSel.onchange = (e) => {
     const p = prods.find((x) => x.id === e.target.value);
     updateCurrentSlide((s) => {
@@ -411,43 +422,130 @@ function renderHomepageEditor() {
       }
     });
   };
-  bindImageControl(
-    document.getElementById('hpMainImg'),
-    document.getElementById('hpMainPreview'),
-    document.getElementById('hpMainFile'),
-    (val) => updateCurrentSlide((s) => (s.mainImg = val))
-  );
-  bindImageControl(
-    document.getElementById('hpFloatImg'),
-    document.getElementById('hpFloatPreview'),
-    document.getElementById('hpFloatFile'),
-    (val) => updateCurrentSlide((s) => (s.floatImg = val))
-  );
+  bindImageControl(document.getElementById('hpMainImg'), document.getElementById('hpMainPreview'), document.getElementById('hpMainFile'), (v) => updateCurrentSlide((s) => (s.mainImg = v)));
+  bindImageControl(document.getElementById('hpFloatImg'), document.getElementById('hpFloatPreview'), document.getElementById('hpFloatFile'), (v) => updateCurrentSlide((s) => (s.floatImg = v)));
 
-  // 2-Up Cards & Spidey Photo
+  const fd = hpDraft.floatingDrop || (hpDraft.floatingDrop = {});
+  document.getElementById('hpDropLabel').value = fd.label || 'Featured Drop';
+  document.getElementById('hpDropTitle').value = fd.title || '';
+  document.getElementById('hpDropImg').value = fd.img || './assets/originals/ladoo-candle.jpg';
+  document.getElementById('hpDropPreview').src = fd.img || './assets/originals/ladoo-candle.jpg';
+  document.getElementById('hpDropHref').value = fd.href || './product.html?id=ladoo-candle';
+  document.getElementById('hpDropLabel').oninput = (e) => (fd.label = e.target.value);
+  document.getElementById('hpDropTitle').oninput = (e) => (fd.title = e.target.value);
+  document.getElementById('hpDropHref').oninput = (e) => (fd.href = e.target.value);
+  bindImageControl(document.getElementById('hpDropImg'), document.getElementById('hpDropPreview'), document.getElementById('hpDropFile'), (v) => (fd.img = v));
+
+  // 2. Sections & Featured
+  const pf = hpDraft.perfectIntro || (hpDraft.perfectIntro = {});
+  document.getElementById('hpPerfKicker').value = pf.kicker || '';
+  document.getElementById('hpPerfHeading').value = pf.heading || '';
+  document.getElementById('hpPerfLead').value = pf.lead || '';
+  document.getElementById('hpPerfCta').value = pf.ctaText || '';
+  document.getElementById('hpPerfHref').value = pf.ctaHref || './catalog.html';
+  document.getElementById('hpPerfKicker').oninput = (e) => (pf.kicker = e.target.value);
+  document.getElementById('hpPerfHeading').oninput = (e) => (pf.heading = e.target.value);
+  document.getElementById('hpPerfLead').oninput = (e) => (pf.lead = e.target.value);
+  document.getElementById('hpPerfCta').oninput = (e) => (pf.ctaText = e.target.value);
+  document.getElementById('hpPerfHref').oninput = (e) => (pf.ctaHref = e.target.value);
+
   const c0 = hpDraft.twoUpCards?.[0] || {};
   const c1 = hpDraft.twoUpCards?.[1] || {};
   document.getElementById('hpTwo0Title').value = c0.title || '';
   document.getElementById('hpTwo0Tag').value = c0.tag || '';
+  document.getElementById('hpTwo0Desc').value = c0.desc || '';
+  document.getElementById('hpTwo0Cta').value = c0.cta || '';
+  document.getElementById('hpTwo0Href').value = c0.href || '';
   document.getElementById('hpTwo0Img').value = c0.img || '';
   document.getElementById('hpTwo0Preview').src = c0.img || './assets/originals/bloom-veil.jpg';
   document.getElementById('hpTwo0Title').oninput = (e) => (c0.title = e.target.value);
   document.getElementById('hpTwo0Tag').oninput = (e) => (c0.tag = e.target.value);
+  document.getElementById('hpTwo0Desc').oninput = (e) => (c0.desc = e.target.value);
+  document.getElementById('hpTwo0Cta').oninput = (e) => (c0.cta = e.target.value);
+  document.getElementById('hpTwo0Href').oninput = (e) => (c0.href = e.target.value);
   bindImageControl(document.getElementById('hpTwo0Img'), document.getElementById('hpTwo0Preview'), document.getElementById('hpTwo0File'), (v) => (c0.img = v));
 
   document.getElementById('hpTwo1Title').value = c1.title || '';
   document.getElementById('hpTwo1Tag').value = c1.tag || '';
+  document.getElementById('hpTwo1Desc').value = c1.desc || '';
+  document.getElementById('hpTwo1Cta').value = c1.cta || '';
+  document.getElementById('hpTwo1Href').value = c1.href || '';
   document.getElementById('hpTwo1Img').value = c1.img || '';
   document.getElementById('hpTwo1Preview').src = c1.img || './assets/originals/sunflower-hamper-large.jpg';
   document.getElementById('hpTwo1Title').oninput = (e) => (c1.title = e.target.value);
   document.getElementById('hpTwo1Tag').oninput = (e) => (c1.tag = e.target.value);
+  document.getElementById('hpTwo1Desc').oninput = (e) => (c1.desc = e.target.value);
+  document.getElementById('hpTwo1Cta').oninput = (e) => (c1.cta = e.target.value);
+  document.getElementById('hpTwo1Href').oninput = (e) => (c1.href = e.target.value);
   bindImageControl(document.getElementById('hpTwo1Img'), document.getElementById('hpTwo1Preview'), document.getElementById('hpTwo1File'), (v) => (c1.img = v));
 
-  document.getElementById('hpSpideyImg').value = hpDraft.spideyFeatureImg || './assets/originals/spidey-story.jpg';
-  document.getElementById('hpSpideyPreview').src = hpDraft.spideyFeatureImg || './assets/originals/spidey-story.jpg';
-  bindImageControl(document.getElementById('hpSpideyImg'), document.getElementById('hpSpideyPreview'), document.getElementById('hpSpideyFile'), (v) => (hpDraft.spideyFeatureImg = v));
+  const sf = hpDraft.spideyFeature || (hpDraft.spideyFeature = {});
+  document.getElementById('hpSpideyKicker').value = sf.kicker || '';
+  document.getElementById('hpSpideyHeading').value = sf.heading || '';
+  document.getElementById('hpSpideyLead').value = sf.lead || '';
+  document.getElementById('hpSpideyFloatTag').value = sf.floatTag || '';
+  document.getElementById('hpSpideyBullets').value = (sf.bullets || []).join('\n');
+  document.getElementById('hpSpideyBtn1Text').value = sf.btn1Text || '';
+  document.getElementById('hpSpideyBtn1Href').value = sf.btn1Href || '';
+  document.getElementById('hpSpideyBtn2Text').value = sf.btn2Text || '';
+  document.getElementById('hpSpideyBtn2Href').value = sf.btn2Href || '';
+  document.getElementById('hpSpideyImg').value = sf.img || hpDraft.spideyFeatureImg || './assets/originals/spidey-story.jpg';
+  document.getElementById('hpSpideyPreview').src = sf.img || hpDraft.spideyFeatureImg || './assets/originals/spidey-story.jpg';
+  document.getElementById('hpSpideyKicker').oninput = (e) => (sf.kicker = e.target.value);
+  document.getElementById('hpSpideyHeading').oninput = (e) => (sf.heading = e.target.value);
+  document.getElementById('hpSpideyLead').oninput = (e) => (sf.lead = e.target.value);
+  document.getElementById('hpSpideyFloatTag').oninput = (e) => (sf.floatTag = e.target.value);
+  document.getElementById('hpSpideyBullets').oninput = (e) => (sf.bullets = e.target.value.split('\n').map((l) => l.trim()).filter(Boolean));
+  document.getElementById('hpSpideyBtn1Text').oninput = (e) => (sf.btn1Text = e.target.value);
+  document.getElementById('hpSpideyBtn1Href').oninput = (e) => (sf.btn1Href = e.target.value);
+  document.getElementById('hpSpideyBtn2Text').oninput = (e) => (sf.btn2Text = e.target.value);
+  document.getElementById('hpSpideyBtn2Href').oninput = (e) => (sf.btn2Href = e.target.value);
+  bindImageControl(document.getElementById('hpSpideyImg'), document.getElementById('hpSpideyPreview'), document.getElementById('hpSpideyFile'), (v) => {
+    sf.img = v;
+    hpDraft.spideyFeatureImg = v;
+  });
 
-  // 360° Orbit Controls
+  const ah = hpDraft.arrivalsHeader || (hpDraft.arrivalsHeader = {});
+  document.getElementById('hpArrKicker').value = ah.kicker || '';
+  document.getElementById('hpArrHeading').value = ah.heading || '';
+  document.getElementById('hpArrKicker').oninput = (e) => (ah.kicker = e.target.value);
+  document.getElementById('hpArrHeading').oninput = (e) => (ah.heading = e.target.value);
+
+  const gh = hpDraft.guideHeader || (hpDraft.guideHeader = {});
+  document.getElementById('hpGuideKicker').value = gh.kicker || '';
+  document.getElementById('hpGuideHeading').value = gh.heading || '';
+  document.getElementById('hpGuideDesc').value = gh.desc || '';
+  document.getElementById('hpGuideKicker').oninput = (e) => (gh.kicker = e.target.value);
+  document.getElementById('hpGuideHeading').oninput = (e) => (gh.heading = e.target.value);
+  document.getElementById('hpGuideDesc').oninput = (e) => (gh.desc = e.target.value);
+
+  const lb = hpDraft.lookbookHeader || (hpDraft.lookbookHeader = {});
+  document.getElementById('hpLbKicker').value = lb.kicker || '';
+  document.getElementById('hpLbHeading').value = lb.heading || '';
+  document.getElementById('hpLbDesc').value = lb.desc || '';
+  document.getElementById('hpLbKicker').oninput = (e) => (lb.kicker = e.target.value);
+  document.getElementById('hpLbHeading').oninput = (e) => (lb.heading = e.target.value);
+  document.getElementById('hpLbDesc').oninput = (e) => (lb.desc = e.target.value);
+
+  const corp = hpDraft.corporate || (hpDraft.corporate = {});
+  document.getElementById('hpCorpKicker').value = corp.kicker || '';
+  document.getElementById('hpCorpHeading').value = corp.heading || '';
+  document.getElementById('hpCorpDesc').value = corp.desc || '';
+  document.getElementById('hpCorpCta').value = corp.ctaText || '';
+  document.getElementById('hpCorpKicker').oninput = (e) => (corp.kicker = e.target.value);
+  document.getElementById('hpCorpHeading').oninput = (e) => (corp.heading = e.target.value);
+  document.getElementById('hpCorpDesc').oninput = (e) => (corp.desc = e.target.value);
+  document.getElementById('hpCorpCta').oninput = (e) => (corp.ctaText = e.target.value);
+
+  // 3. 360° Orbit Controls
+  const oh = hpDraft.orbitHeader || (hpDraft.orbitHeader = {});
+  document.getElementById('hpOrbitKicker').value = oh.kicker || '';
+  document.getElementById('hpOrbitHeading').value = oh.heading || '';
+  document.getElementById('hpOrbitSub').value = oh.sub || '';
+  document.getElementById('hpOrbitKicker').oninput = (e) => (oh.kicker = e.target.value);
+  document.getElementById('hpOrbitHeading').oninput = (e) => (oh.heading = e.target.value);
+  document.getElementById('hpOrbitSub').oninput = (e) => (oh.sub = e.target.value);
+
   const autoSpinEl = document.getElementById('hpOrbitAutoSpin');
   const spinSpeedEl = document.getElementById('hpOrbitSpeed');
   autoSpinEl.checked = hpDraft.orbitAutoSpin !== false;
@@ -460,12 +558,12 @@ function renderHomepageEditor() {
   grid.innerHTML = items
     .map(
       (item, idx) => `
-    <div style="padding:14px; border:1px solid var(--hairline); border-radius:12px; display:grid; gap:10px; background:#fdfaf3;">
-      <div style="display:flex; gap:12px; align-items:center;">
+    <div style="padding:14px; border:1px solid var(--hairline); border-radius:12px; display:grid; gap:10px; background:#fdfaf3; min-width:0;">
+      <div style="display:flex; gap:12px; align-items:center; min-width:0;">
         <img id="orbPrev${idx}" class="prod-thumb" src="${escHtml(item.img)}" alt="Orbit ${idx + 1}" />
-        <div style="flex:1;">
+        <div style="flex:1; min-width:0;">
           <strong style="font-size:0.84rem; color:var(--maroon);">360&deg; Card ${idx + 1}</strong>
-          <select id="orbProd${idx}" class="admin-select" style="width:100%; margin-top:4px; padding:6px 8px; font-size:0.8rem;">
+          <select id="orbProd${idx}" class="admin-select" style="margin-top:4px; padding:6px 8px; font-size:0.8rem;">
             ${prods.map((p) => `<option value="${escHtml(p.id)}" ${p.id === item.id ? 'selected' : ''}>Link: ${escHtml(p.name)}</option>`).join('')}
           </select>
         </div>
@@ -475,9 +573,10 @@ function renderHomepageEditor() {
         <input id="orbTag${idx}" class="admin-input" type="text" value="${escHtml(item.tag || '')}" placeholder="Badge e.g. Bestseller • ₹119" />
       </div>
       <input id="orbTitle${idx}" class="admin-input" type="text" value="${escHtml(item.title || '')}" placeholder="Headline in 360 HUD" />
-      <div style="display:flex; gap:8px; align-items:center;">
-        <input id="orbImg${idx}" class="admin-input" type="text" value="${escHtml(item.img)}" style="flex:1;" />
-        <input id="orbFile${idx}" type="file" accept="image/png,image/jpeg,image/webp" style="font-size:0.74rem; max-width:170px;" />
+      <div class="upload-row">
+        <span style="font-size:0.74rem; color:var(--muted); font-weight:700;">Photo</span>
+        <input id="orbImg${idx}" class="admin-input" type="text" value="${escHtml(item.img)}" />
+        <label class="upload-pill">Upload<input id="orbFile${idx}" type="file" hidden accept="image/png,image/jpeg,image/webp" /></label>
       </div>
     </div>
   `
@@ -500,14 +599,121 @@ function renderHomepageEditor() {
     document.getElementById(`orbPill${idx}`).oninput = (e) => (item.pillLabel = e.target.value);
     document.getElementById(`orbTitle${idx}`).oninput = (e) => (item.title = e.target.value);
     document.getElementById(`orbTag${idx}`).oninput = (e) => (item.tag = e.target.value);
-    bindImageControl(
-      document.getElementById(`orbImg${idx}`),
-      document.getElementById(`orbPrev${idx}`),
-      document.getElementById(`orbFile${idx}`),
-      (v) => (item.img = v)
-    );
+    bindImageControl(document.getElementById(`orbImg${idx}`), document.getElementById(`orbPrev${idx}`), document.getElementById(`orbFile${idx}`), (v) => (item.img = v));
+  });
+
+  // 4. Gallery & Reviews
+  const fl = hpDraft.flexin || (hpDraft.flexin = { cards: [] });
+  document.getElementById('hpFlexKicker').value = fl.kicker || '';
+  document.getElementById('hpFlexHeading').value = fl.heading || '';
+  document.getElementById('hpFlexKicker').oninput = (e) => (fl.kicker = e.target.value);
+  document.getElementById('hpFlexHeading').oninput = (e) => (fl.heading = e.target.value);
+  const flexCards = fl.cards || [];
+  document.getElementById('flexinEditorGrid').innerHTML = flexCards
+    .map(
+      (fc, idx) => `
+    <div style="padding:12px; border:1px solid var(--hairline); border-radius:10px; display:grid; gap:8px; background:#fdfaf3; min-width:0;">
+      <strong style="font-size:0.82rem; color:var(--maroon);">Tile ${idx + 1}</strong>
+      <div class="form-grid-2">
+        <input id="flCap${idx}" class="admin-input" type="text" value="${escHtml(fc.caption)}" placeholder="Caption" />
+        <input id="flHref${idx}" class="admin-input" type="text" value="${escHtml(fc.href)}" placeholder="Link" />
+      </div>
+      <div class="upload-row">
+        <img id="flPrev${idx}" class="prod-thumb" src="${escHtml(fc.img)}" alt="Tile ${idx + 1}" />
+        <input id="flImg${idx}" class="admin-input" type="text" value="${escHtml(fc.img)}" />
+        <label class="upload-pill">Upload<input id="flFile${idx}" type="file" hidden accept="image/png,image/jpeg,image/webp" /></label>
+      </div>
+    </div>
+  `
+    )
+    .join('');
+  flexCards.forEach((fc, idx) => {
+    document.getElementById(`flCap${idx}`).oninput = (e) => (fc.caption = e.target.value);
+    document.getElementById(`flHref${idx}`).oninput = (e) => (fc.href = e.target.value);
+    bindImageControl(document.getElementById(`flImg${idx}`), document.getElementById(`flPrev${idx}`), document.getElementById(`flFile${idx}`), (v) => (fc.img = v));
+  });
+
+  const rv = hpDraft.reviewsSection || (hpDraft.reviewsSection = { items: [] });
+  document.getElementById('hpRevKicker').value = rv.kicker || '';
+  document.getElementById('hpRevHeading').value = rv.heading || '';
+  document.getElementById('hpRevScore').value = rv.score || '5.0';
+  document.getElementById('hpRevKicker').oninput = (e) => (rv.kicker = e.target.value);
+  document.getElementById('hpRevHeading').oninput = (e) => (rv.heading = e.target.value);
+  document.getElementById('hpRevScore').oninput = (e) => (rv.score = e.target.value);
+  const revItems = rv.items || [];
+  document.getElementById('reviewsEditorGrid').innerHTML = revItems
+    .map(
+      (r, idx) => `
+    <div style="padding:12px; border:1px solid var(--hairline); border-radius:10px; display:grid; gap:8px; background:#fdfaf3; min-width:0;">
+      <strong style="font-size:0.82rem; color:var(--maroon);">Review ${idx + 1}</strong>
+      <textarea id="rvQuote${idx}" class="admin-textarea" rows="2">${escHtml(r.quote)}</textarea>
+      <div class="form-grid-2">
+        <input id="rvAuth${idx}" class="admin-input" type="text" value="${escHtml(r.author)}" placeholder="Reviewer Name" />
+        <input id="rvMeta${idx}" class="admin-input" type="text" value="${escHtml(r.meta)}" placeholder="Date • Google" />
+      </div>
+    </div>
+  `
+    )
+    .join('');
+  revItems.forEach((r, idx) => {
+    document.getElementById(`rvQuote${idx}`).oninput = (e) => (r.quote = e.target.value);
+    document.getElementById(`rvAuth${idx}`).oninput = (e) => (r.author = e.target.value);
+    document.getElementById(`rvMeta${idx}`).oninput = (e) => (r.meta = e.target.value);
+  });
+
+  // 5. Tickers & Section Visibility
+  const tk = hpDraft.tickers || (hpDraft.tickers = ['', '', '', '']);
+  [0, 1, 2, 3].forEach((i) => {
+    const el = document.getElementById(`hpTicker${i}`);
+    el.value = tk[i] || '';
+    el.oninput = (e) => (tk[i] = e.target.value);
+  });
+
+  const vis = hpDraft.visibility || (hpDraft.visibility = {});
+  const visLabels = [
+    ['perfectGifting', 'Perfect Gifting & 2-Up Showcase'],
+    ['orbitGallery', '360° 3D Spinning Collection'],
+    ['newArrivals', 'New Arrivals Product Grid'],
+    ['giftingGuide', 'The Gifting Guide (Occasion Picker)'],
+    ['spideySpecial', 'Featured Spotlight (Spidey Special)'],
+    ['lookbook', 'Look Book (3D Glossy Magazine Customizer)'],
+    ['corporate', 'Corporate & Wedding Bulk Orders'],
+    ['whosFlexin', "Who's Flexin' Gallery Rail"],
+    ['reviews', 'Our Google Reviews'],
+    ['floatingDrop', 'Bottom-Left Floating Drop Widget']
+  ];
+  document.getElementById('visibilityTogglesList').innerHTML = visLabels
+    .map(
+      ([k, label]) => `
+    <label class="vis-row">
+      <span>${escHtml(label)}</span>
+      <input type="checkbox" data-vis-key="${k}" ${vis[k] !== false ? 'checked' : ''} style="width:18px; height:18px; accent-color:var(--maroon); cursor:pointer;" />
+    </label>
+  `
+    )
+    .join('');
+  document.querySelectorAll('[data-vis-key]').forEach((cb) => {
+    cb.onchange = () => (vis[cb.dataset.visKey] = cb.checked);
   });
 }
+
+// Homepage Subtabs
+const hpSubMap = {
+  hero: document.getElementById('hpSubHero'),
+  orbit: document.getElementById('hpSubOrbit'),
+  sections: document.getElementById('hpSubSections'),
+  gallery: document.getElementById('hpSubGallery'),
+  tickers: document.getElementById('hpSubTickers')
+};
+document.querySelectorAll('.hp-subtab').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.hp-subtab').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    Object.entries(hpSubMap).forEach(([k, el]) => {
+      if (el) el.style.display = k === btn.dataset.hpsub ? (k === 'hero' || k === 'tickers' ? 'grid' : 'block') : 'none';
+    });
+  });
+});
 
 document.getElementById('saveHomepageBtn').addEventListener('click', async () => {
   if (!hpDraft) return;
@@ -516,11 +722,31 @@ document.getElementById('saveHomepageBtn').addEventListener('click', async () =>
       method: 'PUT',
       body: JSON.stringify(hpDraft)
     });
-    showToast('Homepage & 360° Showcase saved live');
+    showToast('All homepage changes saved live');
     await loadOverview();
   } catch (err) {
     showToast(err.message);
   }
+});
+
+document.getElementById('resetHomepageBtn').addEventListener('click', async () => {
+  const btn = document.getElementById('resetHomepageBtn');
+  if (btn.dataset.armed !== '1') {
+    btn.dataset.armed = '1';
+    btn.textContent = 'Confirm Reset?';
+    setTimeout(() => {
+      if (btn.isConnected) {
+        btn.dataset.armed = '0';
+        btn.textContent = 'Reset Defaults';
+      }
+    }, 3500);
+    return;
+  }
+  btn.dataset.armed = '0';
+  btn.textContent = 'Reset Defaults';
+  await api('./api/admin/homepage', { method: 'PUT', body: JSON.stringify({ reset: true }) });
+  showToast('Homepage reset to default studio layout');
+  await loadOverview();
 });
 
 // Product Modal Logic
@@ -666,11 +892,63 @@ document.getElementById('passwordForm').addEventListener('submit', async (e) => 
   }
 });
 
+function renderSiteEditor() {
+  const st = overview.site || {};
+  const pol = st.policies || {};
+  document.getElementById('stBrandName').value = st.brandName || '';
+  document.getElementById('stTagline').value = st.brandTagline || '';
+  document.getElementById('stAddress').value = st.addressLine || '';
+  document.getElementById('stPhone').value = st.phoneDisplay || '';
+  document.getElementById('stInstagram').value = st.instagramUrl || '';
+  document.getElementById('stWordmark').value = st.footerWordmark || '';
+  document.getElementById('stCredit').value = st.footerCredit || '';
+  document.getElementById('stPayments').value = st.footerPayments || '';
+  document.getElementById('stCodEnabled').checked = st.codEnabled !== false;
+  document.getElementById('stWrapOptions').value = (st.wrapOptions || []).join(', ');
+  document.getElementById('stTermsBody').value = pol.termsBody || '';
+  document.getElementById('stReturnsBody').value = pol.returnsBody || '';
+  document.getElementById('stPrivacyBody').value = pol.privacyBody || '';
+}
+
+document.getElementById('saveSiteBtn').addEventListener('click', async () => {
+  try {
+    const wraps = document.getElementById('stWrapOptions').value.split(',').map((s) => s.trim()).filter(Boolean);
+    await api('./api/admin/site', {
+      method: 'PUT',
+      body: JSON.stringify({
+        brandName: document.getElementById('stBrandName').value.trim(),
+        brandTagline: document.getElementById('stTagline').value.trim(),
+        addressLine: document.getElementById('stAddress').value.trim(),
+        phoneDisplay: document.getElementById('stPhone').value.trim(),
+        instagramUrl: document.getElementById('stInstagram').value.trim(),
+        footerWordmark: document.getElementById('stWordmark').value.trim(),
+        footerCredit: document.getElementById('stCredit').value.trim(),
+        footerPayments: document.getElementById('stPayments').value.trim(),
+        codEnabled: document.getElementById('stCodEnabled').checked,
+        wrapOptions: wraps.length ? wraps : ['Maroon Wax Seal', 'Gold Foil Tag', 'Satin Ribbon Wrap'],
+        policies: {
+          termsTitle: overview.site?.policies?.termsTitle || 'Payment & Shipping Terms',
+          termsBody: document.getElementById('stTermsBody').value.trim(),
+          returnsTitle: overview.site?.policies?.returnsTitle || 'Return & Damage Policy',
+          returnsBody: document.getElementById('stReturnsBody').value.trim(),
+          privacyTitle: overview.site?.policies?.privacyTitle || 'Privacy Policy',
+          privacyBody: document.getElementById('stPrivacyBody').value.trim()
+        }
+      })
+    });
+    showToast('Site identity & policies saved live');
+    await loadOverview();
+  } catch (err) {
+    showToast(err.message);
+  }
+});
+
 // Tabs & Filters
 const tabSections = {
   orders: document.getElementById('tabOrders'),
   products: document.getElementById('tabProducts'),
   homepage: document.getElementById('tabHomepage'),
+  site: document.getElementById('tabSite'),
   coupons: document.getElementById('tabCoupons'),
   settings: document.getElementById('tabSettings')
 };
